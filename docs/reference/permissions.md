@@ -8,13 +8,14 @@
    - A group: `/lp group builder permission set bac.bypass.protection true`
 3. To take a node away, set it to `false`.
 
-**Defaults if you grant nothing:** operators get all three nodes. Other players get none, and need none to loot a city.
+**Defaults if you grant nothing:** operators get every node. Other players get none, and need none to loot a city.
 
 ## All permission nodes
 
 | Node | What it grants | Default |
 | --- | --- | --- |
 | `bac.admin` | Every `/ancient` command and the menu. Also lets you sneak and open a city chest to change its loot for everyone. | op |
+| `bac.setup` | `/ancient setup`, and the reminder about it when joining. Included in `bac.admin`; set it to `false` to keep someone out of the setup. | op |
 | `bac.discovery.notify` | A chat message when a new Ancient City is found. | op |
 | `bac.bypass.protection` | Break and place blocks inside protected cities. | op |
 

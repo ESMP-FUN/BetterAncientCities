@@ -18,6 +18,11 @@ permissions:
   bac.admin:
     description: Use /ancient and the menu
     default: op
+    children:
+      bac.setup: true
+  bac.setup:
+    description: Change the main settings with /ancient setup, and get the reminder about it
+    default: op
   bac.discovery.notify:
     description: Get a chat message when a new Ancient City is found
     default: op

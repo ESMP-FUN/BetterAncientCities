@@ -1,12 +1,13 @@
 # config.yml
 
-Every setting, with its default. Edit `plugins/BetterAncientCities/config.yml`, then type `/ancient reload` to apply it. The `database`, `update` and `metrics` sections need a restart instead.
+Every setting, with its default. Edit `plugins/BetterAncientCities/config.yml`, then type `/ancient reload` to apply it. The `database`, `update` and `metrics` sections need a restart instead. Or type `/ancient setup` in game to go through the main settings one question at a time.
 
 When you update the plugin, new settings are added to your file by themselves. Your own settings are kept, and the old file is saved as `config.yml.bak`.
 
 ```yaml
 # Better Ancient Cities settings.
 # After changing something here, type /ancient reload (or restart the server).
+# Rather click through the main settings in game? Type /ancient setup.
 
 database:
   # Where the plugin keeps its data.
@@ -93,6 +94,13 @@ snapshot:
   # them. Needs a snapshot.
   auto-reset-on-refresh: false
 
+setup:
+  # /ancient setup walks you through the main settings one question at a time.
+  # When true, staff who may use it get a short reminder in chat when they join:
+  # at most once a week, three times in all, and never again once the tour has
+  # been opened. false = no reminders.
+  reminder: true
+
 update:
   # What the update checker may do:
   #   off        - never check
@@ -101,7 +109,6 @@ update:
   #                with a button (or /ancient update download) to fetch it.
   #                It installs on the next restart. This is the default.
   #   auto-stage - fetch new versions by itself, ready for the next restart
-  # It always picks the download made for your Minecraft version.
   # Changes to this section need a restart.
   mode: notify
   # Hours between checks (at least 1).
@@ -133,5 +140,6 @@ YAML does not allow TAB characters. Indent with spaces only, or the file will no
 * **`loot.refresh-hours: 0`.** Loot never refreshes by itself. Use **Refresh loot now** in the menu when you want it to.
 * **`protection.piece-padding`.** Raise it if decoration at the edge of a building is not protected. Lower it (to `1`, for example) if the rock right next to a building feels over-protected. Save a new snapshot of each city after changing it, because snapshots cover the same area.
 * **`snapshot.auto-reset-on-refresh`.** Keeps a city looking new all the time, but a player standing where blocks come back can end up inside them. Only turn it on if that won't catch your players out.
-* **`update.mode`.** Downloads only ever take the jar made for your Minecraft version, and only when it comes with a checksum (`require-hash`). A downloaded update installs on the next restart.
+* **`setup.reminder`.** Staff with `bac.setup` get a short reminder about `/ancient setup` when they join, at most three times. Set it to `false` to never see it.
+* **`update.mode`.** Downloads only ever take a jar that comes with a checksum (`require-hash`). A downloaded update installs on the next restart.
 * **`metrics.error-reporting`.** Off by default. When on, errors from this plugin are sent as reports so they can be fixed without anyone reporting them. An error report can include folder names, which is why it is separate from `metrics.enabled` (and it needs `metrics.enabled: true` to work).

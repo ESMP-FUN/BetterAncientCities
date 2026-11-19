@@ -6,7 +6,7 @@ Install Better Ancient Cities on your server.
 
 You need:
 
-* **Paper**, or a fork (Purpur, Folia). Pick the download that matches your Minecraft version: the plain jar for 1.21.x, `-mc26` for 26.0 to 26.2, and `-mc263` for 26.3 (both 26.x downloads need Java 25).
+* **Paper**, or a fork (Purpur, Folia), on Minecraft 1.21.1 or newer.
 * **Java 21** or newer.
 
 {% hint style="info" %}
@@ -15,13 +15,11 @@ Spigot and CraftBukkit will not work. Better Ancient Cities uses Paper-only feat
 
 ## 1. Download the plugin
 
-Get the latest jar from [GitHub Releases](https://github.com/ESMP-FUN/BetterAncientCities/releases). Each release has three downloads:
+Get `BetterAncientCities-<version>.jar` from [GitHub Releases](https://github.com/ESMP-FUN/BetterAncientCities/releases). The same jar works on every Minecraft version from 1.21.1 on.
 
-| Your Minecraft version | Download |
-| --- | --- |
-| 1.21.1 to 1.21.x | `BetterAncientCities-<version>.jar` |
-| 26.0 to 26.2 | `BetterAncientCities-<version>-mc26.jar` |
-| 26.3 | `BetterAncientCities-<version>-mc263.jar` |
+{% hint style="info" %}
+Releases also list copies ending in `-mc26` and `-mc263`. They are the same jar, there only so servers still on those old downloads can update themselves. You don't need them.
+{% endhint %}
 
 ## 2. Install
 

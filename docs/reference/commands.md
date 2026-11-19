@@ -18,6 +18,7 @@ Every command starts with `/ancient` (you can also type `/bac`, `/acp`, `/ancien
 | `/ancient unban <number> <player>` | Let a player loot a city again. |
 | `/ancient bans <number>` | List who may not loot a city. |
 | `/ancient resetloot <number> <player>` | Clear a player's chests in a city, so they can loot it fresh. |
+| `/ancient setup` | Go through the main settings one question at a time, in a menu (Minecraft 1.21.6 and newer) or in chat. Every answer counts straight away. `/ancient setup continue` carries on after a pause. Needs `bac.setup`. |
 | `/ancient reload` | Reload `config.yml`. |
 | `/ancient update` | Check for a new version. `/ancient update status` shows the last result, `/ancient update download` fetches it to install on the next restart, and `/ancient update restore` puts the previous version back. |
 | `/ancient help` | Show the command list in-game. |

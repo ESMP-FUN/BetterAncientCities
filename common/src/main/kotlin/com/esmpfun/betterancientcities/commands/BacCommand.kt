@@ -50,6 +50,7 @@ class BacCommand(private val plugin: BetterAncientCities) : CommandExecutor, Tab
             "bans" -> handleBans(sender, args.getOrNull(1))
             "resetloot" -> handleResetLoot(sender, args.getOrNull(1), args.getOrNull(2))
             "update" -> plugin.handleUpdateCommand(sender, args.copyOfRange(1, args.size))
+            "setup" -> plugin.setupCommand.execute(sender, args.drop(1))
             else -> send(sender, "<red>Unknown command. <gray>Type <white>/ancient help<gray> for the list.")
         }
         return true
@@ -76,6 +77,7 @@ class BacCommand(private val plugin: BetterAncientCities) : CommandExecutor, Tab
             "bans <id>" to "list who may not loot a city",
             "resetloot <id> <player>" to "let a player loot a city fresh",
             "reload" to "reload config.yml",
+            "setup" to "go through the main settings one by one",
             "update" to "check for a new version",
         )
         send(sender, "<light_purple>Better Ancient Cities <gray>commands")
@@ -282,6 +284,7 @@ class BacCommand(private val plugin: BetterAncientCities) : CommandExecutor, Tab
                 "info", "approve", "delete", "tp", "open", "snapshot", "reset", "ban", "unban", "bans", "resetloot" ->
                     plugin.cityManager.all().map { it.id.toString() }.filter { it.startsWith(args[1]) }
                 "update" -> plugin.updateTabComplete(args.copyOfRange(1, args.size))
+                "setup" -> listOf("continue").filter { it.startsWith(args[1].lowercase()) }
                 else -> emptyList()
             }
             3 -> when (args[0].lowercase()) {
@@ -298,7 +301,7 @@ class BacCommand(private val plugin: BetterAncientCities) : CommandExecutor, Tab
     private companion object {
         val SUBCOMMANDS = listOf(
             "menu", "list", "info", "approve", "delete", "tp", "open", "check", "snapshot", "reset",
-            "reload", "ban", "unban", "bans", "resetloot", "update", "help",
+            "reload", "ban", "unban", "bans", "resetloot", "update", "setup", "help",
         )
     }
 }

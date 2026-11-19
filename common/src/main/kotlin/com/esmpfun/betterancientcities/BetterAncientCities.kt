@@ -1,6 +1,9 @@
 package com.esmpfun.betterancientcities
 
+import com.esmpfun.betterancientcities.adapter.ServerAdapter
+import com.esmpfun.betterancientcities.adapter.ServerAdapters
 import com.esmpfun.betterancientcities.commands.BacCommand
+import com.esmpfun.betterancientcities.commands.SetupCommand
 import com.esmpfun.betterancientcities.database.DatabaseManager
 import com.esmpfun.betterancientcities.gui.MenuService
 import com.esmpfun.betterancientcities.gui.framework.VcGuiListener
@@ -17,6 +20,10 @@ import com.esmpfun.betterancientcities.managers.ContainerLootManager
 import com.esmpfun.betterancientcities.managers.SnapshotManager
 import com.esmpfun.betterancientcities.managers.StatsManager
 import com.esmpfun.betterancientcities.scheduler.SchedulerAdapter
+import com.esmpfun.betterancientcities.setup.SetupController
+import com.esmpfun.betterancientcities.setup.SetupReminderService
+import com.esmpfun.betterancientcities.setup.SetupState
+import com.esmpfun.betterancientcities.setup.SetupTexts
 import io.github.darkstarworks.pluginpulse.UpdateMode
 import io.github.darkstarworks.pluginpulse.UpdateSubcommand
 import io.github.darkstarworks.pluginpulse.Updater
@@ -65,6 +72,10 @@ class BetterAncientCities : JavaPlugin() {
         private set
     lateinit var snapshotManager: SnapshotManager
         private set
+    lateinit var adapter: ServerAdapter
+        private set
+    lateinit var setupCommand: SetupCommand
+        private set
 
     private var containerLootListener: ContainerLootListener? = null
     private var updater: Updater? = null
@@ -86,6 +97,7 @@ class BetterAncientCities : JavaPlugin() {
         scheduler = SchedulerAdapter.create(this)
 
         logger.info("Starting on ${if (scheduler.isFolia) "Folia" else "Paper"}...")
+        adapter = ServerAdapters.pick(logger)
 
         databaseManager = DatabaseManager(this)
         cityManager = CityManager(this)
@@ -95,6 +107,12 @@ class BetterAncientCities : JavaPlugin() {
         banManager = BanManager(this)
         menuService = MenuService(this)
         snapshotManager = SnapshotManager(this)
+
+        val setupTexts = SetupTexts.load(javaClass.classLoader)
+        val setupState = SetupState(dataFolder)
+        setupCommand = SetupCommand(this, SetupController(this, setupState), setupTexts)
+        logger.info(if (setupCommand.dialogTour != null) "/ancient setup opens as a menu." else "/ancient setup runs in chat.")
+        server.pluginManager.registerEvents(SetupReminderService(this, setupState, setupTexts), this)
 
         // Registered straight away so an early /ancient says "still starting" instead of nothing.
         getCommand("ancient")?.let {
@@ -158,7 +176,8 @@ class BetterAncientCities : JavaPlugin() {
                 else -> UpdateMode.NOTIFY
             }
             val built = Updater.builder(this)
-                // Each GitHub release carries every build, so take the jar made for this one.
+                // Releases also carry copies named -mc26 and -mc263 for servers still on
+                // those old jars; this jar takes the plain one.
                 .source(GitHubReleasesSource("ESMP-FUN/BetterAncientCities", null) { name -> isOwnJar(name.lowercase()) })
                 .mode(mode)
                 .checkInterval(Duration.ofHours(config.getLong("update.check-interval-hours", 6L).coerceAtLeast(1)))
@@ -176,7 +195,7 @@ class BetterAncientCities : JavaPlugin() {
         }
     }
 
-    /** The jar name this build is published under. The mc26 and mc263 builds differ here. */
+    /** The jar name this build is published under. */
     private fun isOwnJar(name: String): Boolean = name.endsWith(".jar") && !name.contains("-mc")
 
     fun handleUpdateCommand(sender: CommandSender, args: Array<out String>) {

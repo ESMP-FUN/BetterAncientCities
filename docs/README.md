@@ -19,7 +19,7 @@ Better Ancient Cities makes Minecraft's Ancient Cities reusable on a multiplayer
 
 ## Requirements
 
-* **Minecraft 1.21.1+.** Use the `-mc26` build for Minecraft 26.0 to 26.2, or the `-mc263` build for 26.3.
+* **Minecraft 1.21.1+.** The same jar runs on every version.
 * **Paper, Folia, or Purpur.**
 * **Java 21+** (Minecraft 26.x servers run on Java 25).
 

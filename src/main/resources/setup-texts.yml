@@ -1,0 +1,79 @@
+# The wording of /ancient setup. Lines use MiniMessage colours, like <gray> and <white>.
+
+intro: |
+  <light_purple>Better Ancient Cities setup
+  <gray>A few questions about how your Ancient Cities should work. Every answer counts straight away.
+  <gray>Click an answer, or Skip to keep the setting as it is.
+complete: |
+  <green>That's everything. Your answers are saved in config.yml.
+  <gray>Run <white>/ancient setup</white> again at any time to change them.
+reminder: |
+  <light_purple>[BAC] <gray>Want to set up Better Ancient Cities? <click:run_command:'/ancient setup'><hover:show_text:'<gray>Start the setup'><green>[Start the setup]</green></hover></click>
+  <dark_gray>This reminder can be turned off with setup.reminder in config.yml.
+reminder-resume: |
+  <light_purple>[BAC] <gray>You started the setup but didn't finish it. <click:run_command:'/ancient setup continue'><hover:show_text:'<gray>Carry on where you stopped'><green>[Carry on]</green></hover></click>
+usage: "<gray>Type <white>/ancient setup</white> to start, or <white>/ancient setup continue</white> to carry on where you paused."
+missing-option: "<red>Pick one of the answers by clicking it."
+invalid-step: "<red>That question is no longer there. Type <white>/ancient setup</white> to start again."
+paused: "<yellow>Setup paused. Type <white>/ancient setup continue</white> to carry on later."
+stopped: "<gray>Setup stopped. Your answers so far are saved."
+no-permission: "<red>You need the bac.setup permission for this."
+player-only: "<red>The setup runs in game. Join the server and type <white>/ancient setup</white>."
+
+steps:
+  reset-on-refresh:
+    title: "Put the city back when its loot refreshes"
+    desc: |
+      Each time a city's chests fill up again, also put its blocks back as they were saved.
+      This undoes griefing and sculk spread by itself.
+      Players standing where blocks come back can end up inside them, which is why this starts off.
+      It only works for cities that have a snapshot (see the last question).
+  require-approval:
+    title: "Approve new cities first"
+    desc: |
+      On: a newly found city waits until staff approve it with /ancient approve or the menu. Until then it gets no loot copies and no protection.
+      Off: every new city works straight away.
+  refresh-hours:
+    title: "How often chests fill up again"
+    desc: |
+      Every player has their own copy of each city chest. After this time the chests fill up again for everyone.
+      The clock starts when the first player loots the city. Anything left in a chest is gone after a refresh.
+    options:
+      "6": "Every 6 hours"
+      "12": "Every 12 hours"
+      "24": "Once a day"
+      "48": "Every 2 days"
+      "0": "Never"
+  loot:
+    title: "Own chest loot for every player"
+    desc: |
+      On: the second player to reach a city still finds full chests.
+      Off: city chests work like normal chests, so the first player takes everything.
+  discovery:
+    title: "Find new cities by themselves"
+    desc: |
+      On: cities are found as players explore near them.
+      Off: only the cities found so far are used.
+  protection:
+    title: "Protect city buildings"
+    desc: |
+      On: the city's buildings cannot be broken, burned, flooded, pushed by pistons or changed by mobs.
+      The natural rock between the buildings can still be mined.
+      Off: nothing in the city is protected. The questions after this one then do nothing.
+  block-place:
+    title: "Stop players placing blocks"
+    desc: |
+      On: players cannot place blocks or pour water and lava inside a protected city.
+  block-explosions:
+    title: "Stop explosions"
+    desc: |
+      On: creepers, TNT and other explosions cannot break a protected city.
+  notify-denied:
+    title: "Tell players why"
+    desc: |
+      On: "This Ancient City is protected." shows above the hotbar when something is stopped.
+  capture-on-approve:
+    title: "Save a city when it is approved"
+    desc: |
+      On: approving a city also saves its blocks (a snapshot), so /ancient reset can put it back later.
+      Off: save one yourself with /ancient snapshot when you want one.

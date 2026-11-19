@@ -17,47 +17,32 @@ jobs:
         with:
           distribution: temurin
           java-version: |
-            25
             21
+            25
 
       - uses: gradle/actions/setup-gradle@v6
 
+      # One jar for every supported server. Gradle compiles with JDK 25 and
+      # reads JDK 21's modules for the shrinking step, so it is told where both are.
       - name: Build
-        run: ./gradlew build
+        run: ./gradlew build "-Porg.gradle.java.installations.fromEnv=JAVA_HOME_21_X64,JAVA_HOME_25_X64"
         env:
-          JAVA_HOME: ${{ env.JAVA_HOME_21_X64 }}
+          JAVA_HOME: ${{ env.JAVA_HOME_25_X64 }}
 
       - name: Extract changelog section
         run: |
           awk '/^## \[/{n++} n==1' CHANGELOG.md > RELEASE_NOTES.md || echo "See CHANGELOG.md" > RELEASE_NOTES.md
 
+      # Servers on a 2.2.0 or older -mc26 or -mc263 jar only take a release asset whose name
+      # ends in -mc26.jar or -mc263.jar. Copies of the one jar under those names let them update;
+      # once installed, the new jar takes the plain asset. Drop the copies once nobody is left
+      # on the old jars.
       - name: Create release
-        run: gh release create "$GITHUB_REF_NAME" build/libs/BetterAncientCities-*.jar --title "$GITHUB_REF_NAME" --notes-file RELEASE_NOTES.md
-        env:
-          GH_TOKEN: ${{ github.token }}
-
-      # mc26 companion jar, built from the mc26 branch (merge master into mc26 before tagging)
-      - name: Build and attach mc26 jar
         run: |
-          if git fetch origin mc26 2>/dev/null; then
-            git checkout -f FETCH_HEAD
-            JAVA_HOME="$JAVA_HOME_25_X64" ./gradlew build -x test
-            gh release upload "$GITHUB_REF_NAME" build/libs/*-mc26.jar || echo "no mc26 jar produced"
-          else
-            echo "no mc26 branch, skipping"
-          fi
-        env:
-          GH_TOKEN: ${{ github.token }}
-
-      # mc263 companion jar, built from the mc263 branch (merge master into mc263 before tagging)
-      - name: Build and attach mc263 jar
-        run: |
-          if git fetch origin mc263 2>/dev/null; then
-            git checkout -f FETCH_HEAD
-            JAVA_HOME="$JAVA_HOME_25_X64" ./gradlew build -x test
-            gh release upload "$GITHUB_REF_NAME" build/libs/*-mc263.jar || echo "no mc263 jar produced"
-          else
-            echo "no mc263 branch, skipping"
-          fi
+          jar=$(ls build/libs/BetterAncientCities-*.jar)
+          base="${jar%.jar}"
+          cp "$jar" "$base-mc26.jar"
+          cp "$jar" "$base-mc263.jar"
+          gh release create "$GITHUB_REF_NAME" "$jar" "$base-mc26.jar" "$base-mc263.jar" --title "$GITHUB_REF_NAME" --notes-file RELEASE_NOTES.md
         env:
           GH_TOKEN: ${{ github.token }}

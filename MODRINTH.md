@@ -2,7 +2,7 @@
 
 # Better Ancient Cities
 
-Free forever.<br>
+Free to use. Source available.<br>
 
 [![Discord](https://img.shields.io/badge/join_%E2%86%92_-_Discord-gray?style=flat&logo=discord&logoSize=amd)](https://discord.gg/qwYcTpHsNC)
 [![Ko-Fi](https://img.shields.io/badge/support_%E2%86%92_-_KoFi-gray?style=flat&logo=kofi&logoSize=amd)](https://ko-fi.com/darkstarworks)
@@ -15,9 +15,9 @@ Turn one-time Ancient Cities into loot runs every player gets to enjoy.
 |---------|------------------|
 | First player empties every chest | Every player gets their own chests |
 | Chests stay empty forever | Loot comes back on a timer |
-| The city gets dug out and burned | Protected |
-| Sculk spreads over everything | Put the city back as it was, in one click |
-| Set up each city by hand | Found automatically |
+| The city gets dug out and burned | The buildings are protected from players, fire, explosions and pistons |
+| Sculk spreads over everything | Put the city back from a saved snapshot |
+| Set up each city by hand | Found automatically, switched on after you approve it |
 
 </div>
 
@@ -134,7 +134,7 @@ snapshot:
 <summary><strong>Requirements</strong></summary>
 
 - Paper, Purpur or Folia
-- Minecraft 1.21.1 or newer. Use the `-mc26` jar for 26.0 to 26.2, and the `-mc263` jar for 26.3
+- Minecraft 1.21.1 or newer. One jar for every version
 - Java 21 or newer (26.x servers run on Java 25)
 - Nothing else. Works on its own
 

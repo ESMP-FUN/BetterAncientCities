@@ -1,5 +1,6 @@
 # Better Ancient Cities settings.
 # After changing something here, type /ancient reload (or restart the server).
+# Rather click through the main settings in game? Type /ancient setup.
 
 database:
   # Where the plugin keeps its data.
@@ -86,6 +87,13 @@ snapshot:
   # them. Needs a snapshot.
   auto-reset-on-refresh: false
 
+setup:
+  # /ancient setup walks you through the main settings one question at a time.
+  # When true, staff who may use it get a short reminder in chat when they join:
+  # at most once a week, three times in all, and never again once the tour has
+  # been opened. false = no reminders.
+  reminder: true
+
 update:
   # What the update checker may do:
   #   off        - never check
@@ -94,7 +102,6 @@ update:
   #                with a button (or /ancient update download) to fetch it.
   #                It installs on the next restart. This is the default.
   #   auto-stage - fetch new versions by itself, ready for the next restart
-  # It always picks the download made for your Minecraft version.
   # Changes to this section need a restart.
   mode: notify
   # Hours between checks (at least 1).

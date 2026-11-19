@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file.
 
 The format is based on Keep a Changelog, and this project adheres to Semantic Versioning.
 
+## [Unreleased]
+### Added
+- **One download for every Minecraft version.** The same jar now runs on 1.21.1 and every newer version, so there is no `-mc26` or `-mc263` jar to pick any more. Servers on those old downloads update to it by themselves.
+- **`/ancient setup`**, a short tour through the main settings. It opens as a menu on Minecraft 1.21.6 and newer, and runs in chat on older versions. Every answer counts straight away and is saved in `config.yml` with its comments. Staff with the new `bac.setup` permission get a reminder about it when they join, which `setup.reminder` in `config.yml` turns off.
+
 ## [2.2.0] - 2026-09-24
 ### Added
 - **A separate download for Minecraft 26.3.** Servers on 26.3 should use the jar ending in `-mc263`.
