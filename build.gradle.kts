@@ -97,14 +97,14 @@ project(":common") {
         "implementation"("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0")
 
         // Database: SQLite by default, MySQL optional, both through HikariCP.
-        "implementation"("org.xerial:sqlite-jdbc:3.53.4.0")
+        // Every Paper and Spigot server ships both drivers, and the plugin class loader asks
+        // the server for any class the jar lacks, so Hikari finds them there. Compiled against
+        // what Paper 1.21.1, the oldest supported server, ships.
+        "compileOnly"("org.xerial:sqlite-jdbc:3.46.0.0")
+        "compileOnly"("com.mysql:mysql-connector-j:8.4.0")
         // Paper ships slf4j, so HikariCP's copy is left out.
         "implementation"("com.zaxxer:HikariCP:7.1.0") {
             exclude(group = "org.slf4j", module = "slf4j-api")
-        }
-        // protobuf-java is only for the X DevAPI (jdbc:mysqlx), which is never used. Saves ~1.7 MB.
-        "implementation"("com.mysql:mysql-connector-j:9.7.0") {
-            exclude(group = "com.google.protobuf", module = "protobuf-java")
         }
 
         // PluginPulse: update checks and checksum-verified downloads.
@@ -135,6 +135,7 @@ listOf(rootProject, project(":common")).forEach { p ->
 // shared code can never name a type only newer servers have; newer jars fill in the rest.
 val proguardApiOldest: Configuration = configurations.create("proguardApiOldest")
 val proguardApiNewer: Configuration = configurations.create("proguardApiNewer") { isTransitive = false }
+val proguardLibraries: Configuration = configurations.create("proguardLibraries") { isTransitive = false }
 
 dependencies {
     implementation(project(":common"))
@@ -144,6 +145,8 @@ dependencies {
     proguardApiOldest("io.papermc.paper:paper-api:$paper121")
     proguardApiNewer("io.papermc.paper:paper-api:$paper1217")
     proguardApiNewer("io.papermc.paper:paper-api:$paper263")
+    proguardLibraries("org.xerial:sqlite-jdbc:3.46.0.0")
+    proguardLibraries("com.mysql:mysql-connector-j:8.4.0")
 }
 
 tasks.processResources {
@@ -161,16 +164,14 @@ tasks.shadowJar {
     destinationDirectory.set(layout.buildDirectory.dir("shadow"))
     from("SOURCE-AVAILABLE.txt")
 
-    // Kotlin, coroutines, org.sqlite and com.mysql stay where they are: the JDBC
-    // drivers are loaded by class name and ServiceLoader.
+    // Kotlin and coroutines stay where they are.
     relocate("com.zaxxer.hikari", "io.github.darkstarworks.acp.hikari")
     relocate("io.github.darkstarworks.pluginpulse", "io.github.darkstarworks.acp.pluginpulse")
     relocate("dev.faststats", "io.github.darkstarworks.acp.faststats")
 
-    // Paper refuses a jar with duplicate entries. Both drivers register in
-    // META-INF/services/java.sql.Driver, so the files are merged. Shadow only merges
-    // duplicates it is allowed to see, hence INCLUDE here; the merge still writes one
-    // entry. Without it the MySQL driver silently drops out of the jar.
+    // Paper refuses a jar with duplicate entries, so service files are merged. Shadow only
+    // merges duplicates it is allowed to see, hence INCLUDE here; the merge still writes one
+    // entry.
     duplicatesStrategy = DuplicatesStrategy.INCLUDE
     mergeServiceFiles()
     // Each FastStats module ships the same faststats.properties; keep one. Scoped to
@@ -179,27 +180,15 @@ tasks.shadowJar {
         duplicatesStrategy = DuplicatesStrategy.EXCLUDE
     }
 
-    // The X DevAPI (jdbc:mysqlx) is never used; only classic jdbc:mysql connections are.
-    exclude("com/mysql/cj/x/**")
-    exclude("com/mysql/cj/xdevapi/**")
     exclude("META-INF/maven/**", "META-INF/versions/**", "module-info.class")
 
-    // The MySQL connector is signed; its signature files must go or the jar will not load.
+    // Signature files of a shaded signed jar no longer match and fail the load.
     exclude("META-INF/*.SF")
     exclude("META-INF/*.DSA")
     exclude("META-INF/*.RSA")
 
-    // sqlite-jdbc pulls in slf4j-api too; Paper already has it.
+    // Paper already has slf4j.
     exclude("org/slf4j/**")
-
-    // Keep only the SQLite natives servers run on: Linux x86_64, Linux aarch64 and
-    // Windows x86_64. An allow-list, so platforms added by a newer driver stay out.
-    // A host on anything else fails to start with "No native library".
-    val keptNatives = listOf("Linux/x86_64/", "Linux/aarch64/", "Windows/x86_64/")
-    exclude { e ->
-        e.path.startsWith("org/sqlite/native/") && !e.isDirectory &&
-            keptNatives.none { e.path.startsWith("org/sqlite/native/$it") }
-    }
 }
 
 val shippedJar = layout.buildDirectory.file("libs/${rootProject.name}-$version.jar")
@@ -218,6 +207,7 @@ val proguardJar = tasks.register<ProGuardTask>("proguardJar") {
         .forEach { m -> libraryjars(jmods.map { it.file("$m.jmod") }) }
     libraryjars(proguardApiOldest)
     libraryjars(proguardApiNewer)
+    libraryjars(proguardLibraries)
 }
 
 tasks.assemble { dependsOn(proguardJar) }

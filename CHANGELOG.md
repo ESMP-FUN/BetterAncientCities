@@ -10,6 +10,7 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
 - **`/ancient setup`**, a short tour through the main settings. It opens as a menu on Minecraft 1.21.6 and newer, and runs in chat on older versions. Every answer counts straight away and is saved in `config.yml` with its comments. Staff with the new `bac.setup` permission get a reminder about it when they join, which `setup.reminder` in `config.yml` turns off.
 
 ### Changed
+- **Smaller download** (5.8 MB down to 2.3 MB): the plugin now uses the SQLite and MySQL database drivers your server already has.
 - **The connection to a MySQL database is now encrypted** whenever the MySQL server offers it, so the password and data no longer travel in plain text. A new `database.mysql.ssl` setting can require it (`always`) or switch it off (`off`, only for a MySQL server on the same machine). It is added to your `config.yml` by itself.
 - **The chat line for a newly found city and `/ancient list` now count "buildings"** instead of "pieces", the same word the menu and `/ancient info` use.
 - **The setup window is wider**, so each answer's explanation reads in two lines instead of four.

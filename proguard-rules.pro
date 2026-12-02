@@ -25,8 +25,6 @@
 # Libraries that find their own parts by reflection, ServiceLoader, JNI or field
 # updaters. io.github.darkstarworks.acp holds the relocated HikariCP, PluginPulse
 # and FastStats.
--keep class org.sqlite.** { *; }
--keep class com.mysql.** { *; }
 -keep class io.github.darkstarworks.acp.** { *; }
 -keep class com.google.gson.** { *; }
 -keep class kotlinx.coroutines.** { *; }
