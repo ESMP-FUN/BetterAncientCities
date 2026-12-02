@@ -115,7 +115,7 @@ class SetupTourDialog(
     private fun base(title: Component, body: List<Component>): DialogBase =
         DialogBase.builder(title)
             .canCloseWithEscape(true)
-            .body(body.map { DialogBody.plainMessage(it) })
+            .body(body.map { DialogBody.plainMessage(it, 300) })
             .build()
 
     // The click may arrive off the main thread; settings and screens change on the player's own

@@ -9,6 +9,11 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
 - **One download for every Minecraft version.** The same jar now runs on 1.21.1 and every newer version, so there is no `-mc26` or `-mc263` jar to pick any more. Servers on those old downloads update to it by themselves.
 - **`/ancient setup`**, a short tour through the main settings. It opens as a menu on Minecraft 1.21.6 and newer, and runs in chat on older versions. Every answer counts straight away and is saved in `config.yml` with its comments. Staff with the new `bac.setup` permission get a reminder about it when they join, which `setup.reminder` in `config.yml` turns off.
 
+### Changed
+- **The connection to a MySQL database is now encrypted** whenever the MySQL server offers it, so the password and data no longer travel in plain text. A new `database.mysql.ssl` setting can require it (`always`) or switch it off (`off`, only for a MySQL server on the same machine). It is added to your `config.yml` by itself.
+- **The chat line for a newly found city and `/ancient list` now count "buildings"** instead of "pieces", the same word the menu and `/ancient info` use.
+- **The setup window is wider**, so each answer's explanation reads in two lines instead of four.
+
 ## [2.2.0] - 2026-09-24
 ### Added
 - **A separate download for Minecraft 26.3.** Servers on 26.3 should use the jar ending in `-mc263`.

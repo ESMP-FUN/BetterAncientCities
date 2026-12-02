@@ -80,7 +80,7 @@ class CityDiscoveryManager(private val plugin: BetterAncientCities) {
             "<light_purple>[BetterAncientCities] <gray>Discovered Ancient City <gray>#<white>${city.id} <gray>[$tag<gray>] <white>${city.world} " +
                 "<click:run_command:'/ancient tp ${city.id}'><hover:show_text:'<gray>Teleport to city <white>#${city.id}'>" +
                 "<green>[${c.minX} ${c.minY} ${c.minZ}]</green></hover></click> " +
-                "<dark_gray>• ${city.pieces.size} pieces  $action"
+                "<dark_gray>• ${city.pieces.size} buildings  $action"
         )
         plugin.scheduler.runTask(Runnable {
             plugin.server.onlinePlayers

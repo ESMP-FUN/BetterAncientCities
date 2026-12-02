@@ -98,7 +98,7 @@ class BacCommand(private val plugin: BetterAncientCities) : CommandExecutor, Tab
                 "<gray>#<white>${c.id} <gray>[$tag<gray>] <white>${esc(c.world)} " +
                     "<click:run_command:'/ancient tp ${c.id}'><hover:show_text:'<gray>Teleport to city <white>#${c.id}'>" +
                     "<green>[${r.minX} ${r.minY} ${r.minZ}]</green></hover></click> " +
-                    "<dark_gray>• ${c.pieces.size} pieces  " +
+                    "<dark_gray>• ${c.pieces.size} buildings  " +
                     "<click:run_command:'/ancient open ${c.id}'><hover:show_text:'<gray>Open city <white>#${c.id}<gray> in the menu'>" +
                     "<yellow>[menu]</yellow></hover></click>"
             )
