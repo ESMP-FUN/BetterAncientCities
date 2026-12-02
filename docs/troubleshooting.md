@@ -14,6 +14,10 @@ It tells you whether the block is protected, ignoring your own bypass. To test a
 
 New cities are **pending** until approved (`discovery.require-approval: true`). Approve it in `/ancient menu` or with `/ancient approve <number>`. To make new cities active straight away, set `discovery.require-approval: false`.
 
+## A chest in a new city is empty
+
+While a city waits for approval, its chests are ordinary chests. If somebody emptied one then, it stays empty for everyone after approval, because the plugin takes whatever loot the chest still has. Approve new cities soon, or set `discovery.require-approval: false` once you trust discovery on your world. To fill that one chest again, sneak and open it as staff and put loot in it ([Chest loot and refreshes](guides/per-player-loot.md)).
+
 ## No cities are found
 
 * Cities are found as their area loads. Go near one, or let the check at startup find the ones that are already loaded.

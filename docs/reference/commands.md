@@ -26,3 +26,5 @@ Every command starts with `/ancient` (you can also type `/bac`, `/acp`, `/ancien
 {% hint style="info" %}
 Operators can build anywhere, so breaking a block doesn't tell you whether it is protected. `/ancient check` does.
 {% endhint %}
+
+Next: [Permissions](permissions.md).

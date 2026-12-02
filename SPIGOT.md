@@ -21,8 +21,9 @@ Free forever.
 [LIST=1]
 [*]Drop the jar in [ICODE]/plugins[/ICODE]
 [*]Start the server
+[*]Optional: join as an operator and click [B][Start the setup][/B]. Ten plain questions, every answer works straight away
 [*]Explore. When an Ancient City is found, staff get a message in chat:
-[IMG]https://github.com/user-attachments/assets/d7334c3b-a621-451b-91b9-24c0387b8fbc[/IMG]
+[IMG]https://raw.githubusercontent.com/ESMP-FUN/BetterAncientCities/master/docs/.gitbook/assets/discovery-message.png[/IMG]
 [*]Click the green coordinates to go there and take a look
 [*]Click [B][approve][/B]
 [/LIST]
@@ -120,7 +121,7 @@ snapshot:
 [SPOILER='Requirements']
 [LIST]
 [*]Paper, Purpur or Folia
-[*]Minecraft 1.21.1 or newer. Use the [ICODE]-mc26[/ICODE] jar for 26.0 to 26.2, and the [ICODE]-mc263[/ICODE] jar for 26.3
+[*]Minecraft 1.21.1 to 26.3, ready for 26.4. One jar for every version
 [*]Java 21 or newer (26.x servers run on Java 25)
 [*]Nothing else. Works on its own
 [/LIST]

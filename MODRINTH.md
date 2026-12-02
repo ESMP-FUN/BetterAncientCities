@@ -9,6 +9,8 @@ Free to use. Source available.<br>
 
 Turn one-time Ancient Cities into loot runs every player gets to enjoy.
 
+<img width="640" alt="The big stone frame in the middle of an Ancient City" src="https://raw.githubusercontent.com/ESMP-FUN/BetterAncientCities/master/docs/.gitbook/assets/hero-city.png" />
+
 <br>
 
 | **Vanilla** | **With this plugin** |
@@ -27,12 +29,16 @@ Turn one-time Ancient Cities into loot runs every player gets to enjoy.
 
 1. Drop the jar in `/plugins`
 2. Start the server
-3. Explore. When an Ancient City is found, staff get a message in chat:
+3. Optional: join as an operator and click **[Start the setup]**. Ten plain questions, every answer works straight away
 
-<img width="520" height="40" alt="The chat message shown when a city is found" src="https://github.com/user-attachments/assets/d7334c3b-a621-451b-91b9-24c0387b8fbc" />
+<img width="440" alt="A question from the setup tour: Protect city buildings" src="https://raw.githubusercontent.com/ESMP-FUN/BetterAncientCities/master/docs/.gitbook/assets/tour-protection.png" />
 
-4. Click the green coordinates to go there and take a look
-5. Click **[approve]**
+4. Explore. When an Ancient City is found, staff get a message in chat:
+
+<img width="680" alt="The chat message shown when a city is found" src="https://raw.githubusercontent.com/ESMP-FUN/BetterAncientCities/master/docs/.gitbook/assets/discovery-message.png" />
+
+5. Click the green coordinates to go there and take a look
+6. Click **[approve]**
 
 That's the whole setup.
 
@@ -43,6 +49,9 @@ That's the whole setup.
 ### What it does
 
 **Loot**
+
+<img width="360" alt="A player's own copy of a city chest, full of loot" src="https://raw.githubusercontent.com/ESMP-FUN/BetterAncientCities/master/docs/.gitbook/assets/player-loot.png" />
+
 - Every player gets their own copy of each city chest
 - The second player to arrive still finds full chests
 - Each city refills on its own timer (12 hours by default), starting when someone first loots it
@@ -61,7 +70,11 @@ That's the whole setup.
 - Optional: put the city back every time its loot refreshes
 
 **Staff menu**
+
+<img width="470" alt="Comparing what a player took from a chest with the original loot" src="https://raw.githubusercontent.com/ESMP-FUN/BetterAncientCities/master/docs/.gitbook/assets/menu-compare.png" />
+
 - `/ancient menu` covers everything
+- `/ancient setup` walks through the main settings in a menu (1.21.6 and newer) or in chat
 - See what each player took from each chest, compared with the original loot
 - Chests looted, time spent, deaths and blocked griefing, per player, per city
 - Who is in a city right now
@@ -90,6 +103,7 @@ That's the whole setup.
 | `/ancient reset <number>` | Put them back |
 | `/ancient ban <number> <player>` | Stop a player looting a city |
 | `/ancient resetloot <number> <player>` | Let a player loot a city fresh |
+| `/ancient setup` | The setup tour |
 | `/ancient reload` | Reload config |
 
 [All commands](https://esmp-fun.gitbook.io/plugins/better-ancient-cities/reference/commands)
@@ -102,6 +116,7 @@ That's the whole setup.
 | Permission | What it does | Default |
 |------------|--------------|---------|
 | `bac.admin` | Everything | OP |
+| `bac.setup` | The setup tour and its reminder | OP |
 | `bac.discovery.notify` | Get told when a city is found | OP |
 | `bac.bypass.protection` | Build inside cities | OP |
 
@@ -134,7 +149,7 @@ snapshot:
 <summary><strong>Requirements</strong></summary>
 
 - Paper, Purpur or Folia
-- Minecraft 1.21.1 or newer. One jar for every version
+- Minecraft 1.21.1 to 26.3, ready for 26.4. One jar for every version
 - Java 21 or newer (26.x servers run on Java 25)
 - Nothing else. Works on its own
 

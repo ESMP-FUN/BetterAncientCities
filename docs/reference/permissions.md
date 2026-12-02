@@ -34,3 +34,5 @@ or simply look at a block and type `/ancient check`.
 {% endhint %}
 
 To let staff manage cities without making them operators, give them `bac.admin` (and `bac.discovery.notify` if they should hear about new cities). Leave `bac.bypass.protection` to the people who really need to build inside cities.
+
+Next: [config.yml](../configuration/config.yml.md).

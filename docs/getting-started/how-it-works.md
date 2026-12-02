@@ -1,4 +1,4 @@
-# How It Works
+# How it works
 
 A short tour of what the plugin does, so the settings in `config.yml` make sense.
 
@@ -53,3 +53,5 @@ Saving and restoring work through the city a chunk at a time, so even a big city
 {% hint style="warning" %}
 A player standing where blocks are put back can end up inside them. Restore a city when nobody is exploring it, or warn players first.
 {% endhint %}
+
+Next: [Troubleshooting](../troubleshooting.md).

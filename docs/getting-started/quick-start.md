@@ -1,58 +1,108 @@
-# Quick Start
+# Run the setup tour
 
-From a fresh install to a working Ancient City in a few steps.
+The tour asks about the plugin's main settings one at a time, in plain words,
+and every answer works straight away. Ten questions, about two minutes.
 
-## 1. Find a city
+## Step 1 - Open the tour
 
-Find an Ancient City the normal way:
+In game, as an operator, click **[Start the setup]** in the chat line, or run:
 
 ```
-/locate structure ancient_city
+/ancient setup
 ```
 
-Go there. As soon as the city's area loads, the plugin finds it and tells everyone with `bac.discovery.notify` (operators, by default):
+On Minecraft 1.21.6 and newer the tour opens as a window. On older versions the
+same questions come up in chat, with buttons to click.
 
-<img width="890" height="67" alt="The chat message shown when a city is found" src="https://github.com/user-attachments/assets/cc1b5da0-e49f-4f95-8d5c-f7fddb1a858c" />
+## Step 2 - Read one question
 
-The green coordinates teleport you to the city. **[approve]** switches it on.
+Every question looks like this:
 
-## 2. Approve it
+<figure><img src="../.gitbook/assets/tour-reset-on-refresh.png" alt="Question 1 of 10, Put the city back when its loot refreshes, Currently Off, with Turn on, Turn off, Skip, Pause and Stop"><figcaption></figcaption></figure>
 
-A new city starts out **pending**: it is saved, but loot and protection stay off until you approve it. This gives you the chance to check it first.
+* **The top line** says where you are, here question 1 of 10.
+* **The yellow line** is the question, with what it does underneath.
+* **Currently** shows the setting as it is now.
+* **Turn on** and **Turn off** save your answer and go to the next question.
+* **Skip** goes on and leaves the setting as it is. **Back** goes to the
+  question before.
+* **Pause** closes the tour; `/ancient setup continue` carries on from the same
+  question later. **Stop** ends it. Answers given so far stay saved either way.
 
-Approve it in one of three ways:
+The first question is the one setting that starts off. It puts a city's blocks
+back each time its chests fill up, which undoes griefing by itself, but a player
+standing in a changed spot can end up inside a block. Emerald SMP leaves it
+**off** for now and puts cities back by hand instead
+([Snapshots and resets](../guides/snapshots-and-resets.md)).
 
-* Click **[approve]** in the chat message.
-* Open `/ancient menu`, click the city, then **Approve city**.
-* Type `/ancient approve 1` (use the city's number from `/ancient list`).
+## Step 3 - Approve new cities first
 
-When a city is approved, its blocks are saved as a snapshot, so you can always put the city back later.
+<figure><img src="../.gitbook/assets/tour-approval.png" alt="Question 2 of 10, Approve new cities first, Currently On"><figcaption></figcaption></figure>
 
-{% hint style="info" %}
-Once you trust the discovery on your world, set `discovery.require-approval: false` in `config.yml`. New cities are then active straight away.
+* **On:** a newly found city waits until staff switch it on. Until then players
+  loot it as in vanilla and nothing is protected. Good for checking a city first.
+* **Off:** every new city works the moment it is found.
+
+Emerald SMP keeps it **on**, so the next page can show the approval.
+
+## Step 4 - Choose how often chests fill up
+
+Some questions have a row of choices instead of on and off:
+
+<figure><img src="../.gitbook/assets/tour-refresh.png" alt="Question 3 of 10, How often chests fill up again, with Every 6 hours, Every 12 hours, Once a day, Every 2 days and Never"><figcaption></figcaption></figure>
+
+Each city has its own clock. It starts when the first player loots the city;
+when it runs out, the next player to open a chest there fills the whole city up
+again for everyone. Emerald SMP picks **Every 12 hours**, the default.
+
+{% hint style="warning" %}
+Anything a player leaves in a city chest is gone after a refresh. City chests
+are not storage.
 {% endhint %}
 
-## 3. That's it
+## Step 5 - Loot and finding cities
 
-The city is now live:
+Questions 4 and 5 are the two main switches:
 
-* **Every player gets their own chests.** The second player to arrive still finds full chests.
-* **The city's buildings are protected** from griefing.
-* **Loot refreshes** 12 hours after the city was first looted (change it with `loot.refresh-hours`).
+* **Own chest loot for every player.** On: each player gets their own copy of
+  every city chest. Off: city chests work like normal chests.
+* **Find new cities by themselves.** On: cities are found as players explore
+  near them. Off: only the cities found so far are used.
 
-## Managing a city
+Emerald SMP turns both **on**.
 
-Open `/ancient menu` and click a city:
+## Step 6 - Protection
 
-* **Teleport here.** Takes you to a safe spot in the middle of the city.
-* **Player data.** Chests looted, time spent, deaths and blocked griefing for each player. Click a player to see exactly what they took from each chest. Shift-click to let them loot the city fresh. Right-click to ban them from looting it.
-* **Chests.** See the loot in each chest that has been opened.
-* **Refresh loot now.** Every player finds full chests again, straight away.
-* **Save snapshot** and **Restore from snapshot.** Save the city's blocks, or put them back to undo griefing and sculk spread.
-* **Delete city.** Shift-click to forget the city.
+<figure><img src="../.gitbook/assets/tour-protection.png" alt="Question 6 of 10, Protect city buildings, Currently On"><figcaption></figcaption></figure>
+
+With protection on, the city's buildings cannot be broken, burned, flooded,
+pushed by pistons or changed by mobs. The plain rock between the buildings can
+still be mined. The next three questions fine-tune it:
+
+* **Stop players placing blocks**, including pouring water and lava.
+* **Stop explosions** from creepers, TNT and the rest.
+* **Tell players why**, with "This Ancient City is protected." above the
+  hotbar.
+
+Emerald SMP turns all four **on**.
+
+## Step 7 - Save a city when it is approved
+
+The last question saves a copy of a city's blocks (a snapshot) the moment you
+approve it, so you can always put the city back later. Emerald SMP keeps it
+**on**.
+
+## Step 8 - Finish
+
+<figure><img src="../.gitbook/assets/tour-finish.png" alt="Setup complete: That's everything. Your answers are saved in config.yml."><figcaption></figcaption></figure>
+
+Your answers are already saved in `config.yml`, with its comments left in place.
+Run `/ancient setup` again at any time to change them.
 
 {% hint style="info" %}
-**Changing a chest for everyone:** sneak and open it. You are then editing what every player finds in that chest. Players who have already opened it keep what they had.
+**Can't use the tour?** Every question is also a line in `config.yml`. Change
+it there and type `/ancient reload`. The [config.yml](../configuration/config.yml.md)
+page lists them all.
 {% endhint %}
 
-See [Commands](../reference/commands.md) for the same actions as commands.
+Next: [Your first Ancient City](first-city.md).

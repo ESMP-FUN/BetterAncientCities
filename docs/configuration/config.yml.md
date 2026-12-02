@@ -26,6 +26,12 @@ database:
     password: ""
     # How many connections to keep open at once. 10 is plenty.
     pool-size: 10
+    # Whether the connection to MySQL is encrypted, so nobody in between can read
+    # the password or the data.
+    #   if-possible - encrypted when your MySQL server offers it (most do).
+    #   always      - refuse to connect without encryption.
+    #   off         - never encrypted. Only for a MySQL server on this same machine.
+    ssl: if-possible
 
 discovery:
   # Find Ancient Cities by themselves when players explore near them.
@@ -135,6 +141,7 @@ YAML does not allow TAB characters. Indent with spaces only, or the file will no
 
 ## Notes
 
+* **`database.mysql.ssl`.** `if-possible` encrypts the connection whenever the MySQL server offers it, `always` refuses to connect without it, and `off` never encrypts (only for a MySQL server on the same machine). See [Settings the tour doesn't ask about](../getting-started/basic-configuration.md).
 * **`discovery.require-approval`.** Keep it `true` while you check how discovery does on your world. Set it to `false` once you trust it, and new cities go live straight away.
 * **`discovery.excluded-worlds`.** Keeps the plugin out of those worlds entirely. Cities found before a world was added keep working; remove them with `/ancient delete <number>`.
 * **`loot.refresh-hours: 0`.** Loot never refreshes by itself. Use **Refresh loot now** in the menu when you want it to.
@@ -143,3 +150,5 @@ YAML does not allow TAB characters. Indent with spaces only, or the file will no
 * **`setup.reminder`.** Staff with `bac.setup` get a short reminder about `/ancient setup` when they join, at most three times. Set it to `false` to never see it.
 * **`update.mode`.** Downloads only ever take a jar that comes with a checksum (`require-hash`). A downloaded update installs on the next restart.
 * **`metrics.error-reporting`.** Off by default. When on, errors from this plugin are sent as reports so they can be fixed without anyone reporting them. An error report can include folder names, which is why it is separate from `metrics.enabled` (and it needs `metrics.enabled: true` to work).
+
+Next: [How it works](../getting-started/how-it-works.md).
