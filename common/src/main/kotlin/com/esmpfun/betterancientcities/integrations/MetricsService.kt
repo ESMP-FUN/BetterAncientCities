@@ -2,8 +2,9 @@ package com.esmpfun.betterancientcities.integrations
 
 import com.esmpfun.betterancientcities.BetterAncientCities
 import dev.faststats.ErrorTracker
+import dev.faststats.FastStatsContext
 import dev.faststats.Metrics
-import dev.faststats.bukkit.BukkitContext
+import dev.faststats.bukkit.FastStatsBukkit
 import dev.faststats.data.Metric
 
 /**
@@ -20,7 +21,7 @@ object MetricsService {
 
     private const val FASTSTATS_TOKEN: String = "066b635ec43f8e5faaf5b6d4dc8526de"
 
-    private var context: BukkitContext? = null
+    private var context: FastStatsContext? = null
 
     fun init(plugin: BetterAncientCities): String {
         if (FASTSTATS_TOKEN.isBlank()) return "off"
@@ -29,7 +30,7 @@ object MetricsService {
         val errorReporting = plugin.config.getBoolean("metrics.error-reporting", false)
 
         return try {
-            var factory = BukkitContext.Factory(plugin, FASTSTATS_TOKEN)
+            var factory = FastStatsBukkit.builder(plugin).token(FASTSTATS_TOKEN)
                 .metrics { factory ->
                     factory
                         .addMetric(Metric.string("database_type") {
@@ -54,7 +55,7 @@ object MetricsService {
                 factory = factory.errorTrackerService(ErrorTracker.contextAware())
             }
 
-            context = factory.create().also { it.ready() }
+            context = factory.build().also { it.ready() }
 
             if (errorReporting) "on, with error reports" else "on"
         } catch (e: Exception) {

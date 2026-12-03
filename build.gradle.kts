@@ -10,15 +10,15 @@ buildscript {
     dependencies {
         // 7.9.1+ reads Java 25 class files (the Paper 26.x API).
         classpath("com.guardsquare:proguard-gradle:7.10.0")
-        classpath("org.jetbrains.kotlin:kotlin-metadata-jvm:2.4.20")
+        classpath("org.jetbrains.kotlin:kotlin-metadata-jvm:2.5.0")
     }
     configurations.classpath {
-        resolutionStrategy.force("org.jetbrains.kotlin:kotlin-metadata-jvm:2.4.20")
+        resolutionStrategy.force("org.jetbrains.kotlin:kotlin-metadata-jvm:2.5.0")
     }
 }
 
 plugins {
-    kotlin("jvm") version "2.4.20"
+    kotlin("jvm") version "2.5.0"
     id("com.gradleup.shadow") version "9.6.1"
     // 3.x uses Paper's current downloads API; 2.3.1 used the retired v2 API.
     id("xyz.jpenilla.run-paper") version "3.1.0"
@@ -111,7 +111,7 @@ project(":common") {
         "implementation"("com.github.ESMP-FUN.PluginPulse:pluginpulse-core:v0.9.0")
 
         // Anonymous usage statistics, relocated below so other plugins' copies cannot clash.
-        "implementation"("dev.faststats.metrics:bukkit:0.30.1")
+        "implementation"("dev.faststats.metrics:bukkit:0.33.0")
     }
 }
 
@@ -120,7 +120,7 @@ listOf(rootProject, project(":common")).forEach { p ->
     p.dependencies {
         "testImplementation"("org.junit.jupiter:junit-jupiter:6.1.3")
         "testRuntimeOnly"("org.junit.platform:junit-platform-launcher")
-        "testImplementation"("io.mockk:mockk:1.14.11")
+        "testImplementation"("io.mockk:mockk:1.14.13")
         "testImplementation"("io.papermc.paper:paper-api:$paper121")
     }
     p.tasks.withType<Test>().configureEach {
