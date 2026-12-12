@@ -43,6 +43,9 @@ don't need them.
 [BetterAncientCities] Better Ancient Cities is ready.
 ```
 
+On Minecraft 26.4 the first line says `Using the support for Minecraft 26.4.`
+instead.
+
 The plugin made a `plugins/BetterAncientCities/` folder with `config.yml` (the
 settings) and `database.db` (cities and player data) in it. Saved city blocks go
 into a `snapshots/` folder there later.

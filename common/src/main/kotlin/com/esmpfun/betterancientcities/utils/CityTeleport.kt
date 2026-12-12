@@ -74,12 +74,15 @@ object CityTeleport {
         return null
     }
 
-    // Landing on a shrieker or sensor would call the warden.
+    // Landing on a shrieker or sensor would call the warden. Brittle ice and icicles are
+    // looked up by name, since only 26.4 and newer have them.
     private val UNSAFE_GROUND = setOf(
         Material.MAGMA_BLOCK, Material.CAMPFIRE, Material.SOUL_CAMPFIRE, Material.POWDER_SNOW,
         Material.SCULK_SHRIEKER, Material.SCULK_SENSOR, Material.CALIBRATED_SCULK_SENSOR,
-    )
+        Material.POINTED_DRIPSTONE,
+    ) + listOfNotNull(Material.getMaterial("BRITTLE_ICE"), Material.getMaterial("ICICLE"))
     private val UNSAFE_SPACE = setOf(
         Material.FIRE, Material.SOUL_FIRE, Material.POWDER_SNOW, Material.SWEET_BERRY_BUSH, Material.COBWEB,
-    )
+        Material.POINTED_DRIPSTONE,
+    ) + listOfNotNull(Material.getMaterial("ICICLE"))
 }

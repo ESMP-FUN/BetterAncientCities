@@ -39,8 +39,7 @@ version = "2.3.0"
 val paper121 = "1.21.1-R0.1-SNAPSHOT"
 val paper1217 = "1.21.7-R0.1-SNAPSHOT"
 val paper263 = "26.3.build.249-stable"
-// TODO(26.4): no Paper 26.4 API is published yet. Point this at it once it is.
-val paper264 = (findProperty("paper264Api") as String?) ?: paper263
+val paper264 = (findProperty("paper264Api") as String?) ?: "26.4.build.64-alpha"
 // ./gradlew build -PcheckApi=<paper api> compiles common against another API, to see what breaks there.
 val commonApi = (findProperty("checkApi") as String?) ?: paper121
 
@@ -145,6 +144,7 @@ dependencies {
     proguardApiOldest("io.papermc.paper:paper-api:$paper121")
     proguardApiNewer("io.papermc.paper:paper-api:$paper1217")
     proguardApiNewer("io.papermc.paper:paper-api:$paper263")
+    proguardApiNewer("io.papermc.paper:paper-api:$paper264")
     proguardLibraries("org.xerial:sqlite-jdbc:3.46.0.0")
     proguardLibraries("com.mysql:mysql-connector-j:8.4.0")
 }

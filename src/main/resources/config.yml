@@ -73,7 +73,8 @@ protection:
   # decoration Minecraft places just outside a building's edges.
   # Example: 3 protects 3 blocks out from every wall, floor and roof.
   piece-padding: 3
-  # Stop players placing blocks or pouring buckets inside the protected area.
+  # Stop players placing blocks or pouring buckets inside the protected area,
+  # and dispensers just outside it placing, pouring or lighting anything inside.
   block-place: true
   # Stop creepers, TNT and other explosions breaking the protected area.
   block-explosions: true

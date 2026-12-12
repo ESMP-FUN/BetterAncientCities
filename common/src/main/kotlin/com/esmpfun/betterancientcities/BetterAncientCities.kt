@@ -98,6 +98,7 @@ class BetterAncientCities : JavaPlugin() {
 
         logger.info("Starting on ${if (scheduler.isFolia) "Folia" else "Paper"}...")
         adapter = ServerAdapters.pick(logger)
+        com.esmpfun.betterancientcities.gui.framework.VcGui.menuItemLook = adapter::menuItem
 
         databaseManager = DatabaseManager(this)
         cityManager = CityManager(this)
@@ -139,7 +140,8 @@ class BetterAncientCities : JavaPlugin() {
                 val pm = server.pluginManager
                 pm.registerEvents(CityDiscoveryListener(this@BetterAncientCities), this@BetterAncientCities)
                 containerLootListener = ContainerLootListener(this@BetterAncientCities).also { pm.registerEvents(it, this@BetterAncientCities) }
-                pm.registerEvents(ProtectionListener(this@BetterAncientCities), this@BetterAncientCities)
+                val protection = ProtectionListener(this@BetterAncientCities).also { pm.registerEvents(it, this@BetterAncientCities) }
+                adapter.registerListeners(this@BetterAncientCities, protection)
                 pm.registerEvents(CityDeathListener(this@BetterAncientCities), this@BetterAncientCities)
                 presenceListener = CityPresenceListener(this@BetterAncientCities).also { pm.registerEvents(it, this@BetterAncientCities) }
                 pm.registerEvents(VcGuiListener(), this@BetterAncientCities)

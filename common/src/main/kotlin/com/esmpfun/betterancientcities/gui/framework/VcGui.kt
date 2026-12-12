@@ -4,6 +4,7 @@ import net.kyori.adventure.text.Component
 import org.bukkit.Bukkit
 import org.bukkit.entity.Player
 import org.bukkit.inventory.Inventory
+import org.bukkit.inventory.ItemStack
 
 /**
  * Base class for a chest menu. Subclasses fill slots with [set] and call [open];
@@ -38,7 +39,7 @@ abstract class VcGui(
     }
 
     open fun render(inv: Inventory) {
-        for (i in slots.indices) inv.setItem(i, slots[i]?.stack)
+        for (i in slots.indices) inv.setItem(i, slots[i]?.stack?.let(menuItemLook))
     }
 
     /** Redraws the open inventory after slots changed. */
@@ -61,5 +62,11 @@ abstract class VcGui(
     /** Called for a drag onto a slot with `acceptsDrag`. Cancels by default. */
     open fun handleDrag(ctx: DragContext) {
         ctx.event.isCancelled = true
+    }
+
+    companion object {
+        /** Turns a slot's item into the copy the player sees. Set once at startup by the version adapter. */
+        @Volatile
+        var menuItemLook: (ItemStack) -> ItemStack = { it }
     }
 }

@@ -63,7 +63,8 @@ steps:
   block-place:
     title: "Stop players placing blocks"
     desc: |
-      On: players cannot place blocks or pour water and lava inside a protected city.
+      On: players cannot place blocks or pour water and lava inside a protected city,
+      and dispensers next to it cannot do it for them.
   block-explosions:
     title: "Stop explosions"
     desc: |

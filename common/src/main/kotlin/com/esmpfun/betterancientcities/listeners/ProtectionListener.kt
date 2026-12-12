@@ -4,13 +4,16 @@ import com.esmpfun.betterancientcities.BetterAncientCities
 import com.esmpfun.betterancientcities.models.City
 import net.kyori.adventure.text.Component
 import net.kyori.adventure.text.format.NamedTextColor
+import org.bukkit.Material
 import org.bukkit.block.Block
+import org.bukkit.block.data.Directional
 import org.bukkit.entity.Player
 import org.bukkit.event.EventHandler
 import org.bukkit.event.EventPriority
 import org.bukkit.event.Listener
 import org.bukkit.event.block.BlockBreakEvent
 import org.bukkit.event.block.BlockBurnEvent
+import org.bukkit.event.block.BlockDispenseEvent
 import org.bukkit.event.block.BlockExplodeEvent
 import org.bukkit.event.block.BlockIgniteEvent
 import org.bukkit.event.block.BlockPistonExtendEvent
@@ -41,6 +44,9 @@ class ProtectionListener(private val plugin: BetterAncientCities) : Listener {
     }
 
     private fun isProtected(block: Block): Boolean = protectingCity(block) != null
+
+    /** True when protection is on and [block] is protected. For listeners only some versions have. */
+    fun guards(block: Block): Boolean = active() && isProtected(block)
 
     private fun deny(player: Player, city: City) {
         plugin.statsManager.incrementGrief(city.id, player.uniqueId)
@@ -79,6 +85,20 @@ class ProtectionListener(private val plugin: BetterAncientCities) : Listener {
         val city = protectingCity(event.block) ?: return
         event.isCancelled = true
         deny(event.player, city)
+    }
+
+    // A dispenser outside the city placing, pouring, lighting or changing a block inside it.
+    // Paper 26.4's data-driven dispensers still fire this for every behaviour.
+    @EventHandler(priority = EventPriority.LOW, ignoreCancelled = true)
+    fun onDispense(event: BlockDispenseEvent) {
+        if (!active() || !placeProtected()) return
+        val type = event.item.type
+        val name = type.name
+        if (!name.endsWith("BUCKET") && !name.endsWith("SHULKER_BOX") && type !in BLOCK_CHANGING_DISPENSE) return
+        val facing = (event.block.blockData as? Directional)?.facing ?: return
+        val city = protectingCity(event.block.getRelative(facing)) ?: return
+        if (protectingCity(event.block)?.id == city.id) return
+        event.isCancelled = true
     }
 
     @EventHandler(priority = EventPriority.LOW, ignoreCancelled = true)
@@ -122,12 +142,24 @@ class ProtectionListener(private val plugin: BetterAncientCities) : Listener {
         if (event.blocks.any { isProtected(it) }) event.isCancelled = true
     }
 
-    /** Mobs and falling blocks changing the structure (endermen, withers, ravagers, sand). */
+    /**
+     * Mobs and falling blocks changing the structure (endermen, withers, ravagers, sand, falling
+     * icicles), projectiles breaking pots and icicles, and players or mobs cracking brittle ice.
+     */
     @EventHandler(priority = EventPriority.LOW, ignoreCancelled = true)
     fun onEntityChangeBlock(event: EntityChangeBlockEvent) {
         if (!active()) return
         val player = event.entity as? Player
         if (player != null && bypass(player)) return
         if (isProtected(event.block)) event.isCancelled = true
+    }
+
+    private companion object {
+        /** Dispensed items that change the block in front, besides buckets and shulker boxes. */
+        val BLOCK_CHANGING_DISPENSE = setOf(
+            Material.FLINT_AND_STEEL, Material.FIRE_CHARGE, Material.CARVED_PUMPKIN,
+            Material.WITHER_SKELETON_SKULL, Material.HONEYCOMB, Material.POTION, Material.GLOWSTONE,
+            Material.GLASS_BOTTLE, Material.SHEARS, Material.BONE_MEAL,
+        )
     }
 }

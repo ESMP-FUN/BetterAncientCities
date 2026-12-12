@@ -15,10 +15,14 @@ Inside that area:
 
 * Players can't break blocks.
 * Players can't place blocks or pour water and lava (tour: "Stop players placing
-  blocks").
+  blocks"). The same setting stops a dispenser just outside the city from
+  placing, pouring or lighting anything inside it.
 * Fire can't be lit, can't spread and can't burn anything.
 * Pistons can't push or pull blocks.
-* Mobs can't change blocks (endermen picking up blocks, for example).
+* Mobs can't change blocks (endermen picking up blocks, for example), and arrows,
+  tridents or other things shot by players or mobs can't break blocks.
+* On Minecraft 26.4 and newer, brittle ice doesn't crack or break when someone
+  walks on it, and icicles hanging in a building don't fall.
 * Creepers, TNT and other explosions leave the buildings alone (tour: "Stop
   explosions").
 

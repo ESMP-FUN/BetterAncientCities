@@ -44,8 +44,8 @@ server.
 
 ## Requirements
 
-* **Minecraft 1.21.1 or newer**, up to 26.3, with 26.4 support ready. The same
-  download runs on every version.
+* **Minecraft 1.21.1 or newer**, up to 26.4. The same download runs on every
+  version.
 * **Paper**, or a fork such as Purpur or Folia. Spigot is not supported.
 * **Java 21 or newer** (Minecraft 26.x servers run on Java 25).
 

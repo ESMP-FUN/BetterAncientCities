@@ -7,12 +7,15 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
 ## [Unreleased]
 ### Added
 - **One download for every Minecraft version.** The same jar now runs on 1.21.1 and every newer version, so there is no `-mc26` or `-mc263` jar to pick any more. Servers on those old downloads update to it by themselves.
+- **Supports Minecraft 26.4.** Brittle ice in a protected city no longer cracks or breaks, icicles hanging in it stay put, and menu text keeps its line breaks on the 26.4 game. Ancient City chests can now hold the new chiseled soulshale, as in vanilla.
 - **`/ancient setup`**, a short tour through the main settings. It opens as a menu on Minecraft 1.21.6 and newer, and runs in chat on older versions. Every answer counts straight away and is saved in `config.yml` with its comments. Staff with the new `bac.setup` permission get a reminder about it when they join, which `setup.reminder` in `config.yml` turns off.
 
 ### Changed
 - **Smaller download** (5.8 MB down to 2.3 MB): the plugin now uses the SQLite and MySQL database drivers your server already has.
 - **The connection to a MySQL database is now encrypted** whenever the MySQL server offers it, so the password and data no longer travel in plain text. A new `database.mysql.ssl` setting can require it (`always`) or switch it off (`off`, only for a MySQL server on the same machine). It is added to your `config.yml` by itself.
 - **The chat line for a newly found city and `/ancient list` now count "buildings"** instead of "pieces", the same word the menu and `/ancient info` use.
+- **Dispensers just outside a protected city can no longer place, pour or light anything inside it** (covered by `protection.block-place`). This gap existed on every version.
+- **Teleporting to a city no longer lands you on pointed dripstone, icicles or brittle ice.**
 - **The setup window is wider**, so each answer's explanation reads in two lines instead of four.
 
 ## [2.2.0] - 2026-09-24
