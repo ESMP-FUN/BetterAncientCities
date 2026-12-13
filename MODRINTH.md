@@ -167,7 +167,7 @@ snapshot:
 
 <div align="center">
 
-Made with Kotlin by [darkstarworks](https://github.com/darkstarworks). More plugins: [ESMP](https://modrinth.com/organization/esmp) · [darkstarworks](https://modrinth.com/user/darkstarworks)
+Made with Kotlin by [darkstarworks](https://github.com/darkstarworks). More plugins: [ESMP](https://modrinth.com/organization/esmp) | [darkstarworks](https://modrinth.com/user/darkstarworks)
 
 [![Servers](https://img.shields.io/endpoint?url=https%3A%2F%2Ffaststats.dev%2Fapi%2Fshields%2Fbetter-ancient-cities%3Fmetric%3Dservers%26color%3Dblue%26icon%3D1&style=flat)](https://faststats.dev/project/better-ancient-cities)
 

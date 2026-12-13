@@ -3,7 +3,7 @@
 
 Free forever.
 
-[URL='https://discord.gg/qwYcTpHsNC']Discord[/URL] · [URL='https://ko-fi.com/darkstarworks']Ko-Fi[/URL]
+[URL='https://discord.gg/qwYcTpHsNC']Discord[/URL] | [URL='https://ko-fi.com/darkstarworks']Ko-Fi[/URL]
 
 [SIZE=4]Turn one-time Ancient Cities into loot runs every player gets to enjoy.[/SIZE]
 [/CENTER]
@@ -136,7 +136,7 @@ snapshot:
 [/LIST]
 
 [CENTER]
-Made with Kotlin by [URL='https://github.com/darkstarworks']darkstarworks[/URL]. More plugins: [URL='https://modrinth.com/organization/esmp']ESMP[/URL] · [URL='https://modrinth.com/user/darkstarworks']darkstarworks[/URL]
+Made with Kotlin by [URL='https://github.com/darkstarworks']darkstarworks[/URL]. More plugins: [URL='https://modrinth.com/organization/esmp']ESMP[/URL] | [URL='https://modrinth.com/user/darkstarworks']darkstarworks[/URL]
 
 [URL='https://faststats.dev/project/better-ancient-cities'][IMG]https://img.shields.io/endpoint?url=https%3A%2F%2Ffaststats.dev%2Fapi%2Fshields%2Fbetter-ancient-cities%3Fmetric%3Dservers%26color%3Dblue%26icon%3D1&style=flat[/IMG][/URL]
 [/CENTER]
