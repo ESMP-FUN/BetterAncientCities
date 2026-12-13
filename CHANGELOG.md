@@ -4,7 +4,7 @@ All notable changes to this project will be documented in this file.
 
 The format is based on Keep a Changelog, and this project adheres to Semantic Versioning.
 
-## [Unreleased]
+## [2.3.0] - 2026-12-13
 ### Added
 - **One download for every Minecraft version.** The same jar now runs on 1.21.1 and every newer version, so there is no `-mc26` or `-mc263` jar to pick any more. Servers on those old downloads update to it by themselves.
 - **Supports Minecraft 26.4.** Brittle ice in a protected city no longer cracks or breaks, icicles hanging in it stay put, and menu text keeps its line breaks on the 26.4 game. Ancient City chests can now hold the new chiseled soulshale, as in vanilla.
@@ -90,7 +90,7 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
 
 ## [1.0.2] - 2026-06-30
 ### Fixed
-- **Approving a city gave no feedback until its snapshot finished, so the `[approve]` link could be clicked several times, each starting another approval.** Approving now responds instantly (chat link, `/ancient approve`, or the GUI button): a confirmation line, an animated busy indicator on the action bar while the snapshot is captured, then a result line. Repeat clicks while an approval is already running are ignored ("already approving #N…"), so a slow capture can no longer pile up duplicate approvals.
+- **Approving a city gave no feedback until its snapshot finished, so the `[approve]` link could be clicked several times, each starting another approval.** Approving now responds instantly (chat link, `/ancient approve`, or the GUI button): a confirmation line, an animated busy indicator on the action bar while the snapshot is captured, then a result line. Repeat clicks while an approval is already running are ignored ("already approving #N..."), so a slow capture can no longer pile up duplicate approvals.
 
 ## [1.0.1] - 2026-06-30
 ### Changed
