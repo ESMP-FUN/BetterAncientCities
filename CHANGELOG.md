@@ -4,7 +4,7 @@ All notable changes to this project will be documented in this file.
 
 The format is based on Keep a Changelog, and this project adheres to Semantic Versioning.
 
-## [Unreleased]
+## [2.3.1] - 2026-12-23
 ### Fixed
 **City chests can no longer give out the same loot twice.** Clicking a chest again while it was still loading could show it full a second time, and a chest left open while a city's loot came back could put the old loot over the new.
 **A chest you place in a city that is still waiting for approval stays yours.** Before, it turned into a loot chest for everyone once the city was approved.
