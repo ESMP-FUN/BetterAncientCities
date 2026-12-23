@@ -11,6 +11,9 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
 **A city found while the database is briefly away is picked up later.** Before, it was skipped until the next restart.
 **Approving or deleting a city while its blocks are being saved now sticks.**
 
+### Changed
+**Supports Minecraft 26.4.1.**
+
 ## [2.3.0] - 2026-12-13
 ### Added
 - **One download for every Minecraft version.** The same jar now runs on 1.21.1 and every newer version, so there is no `-mc26` or `-mc263` jar to pick any more. Servers on those old downloads update to it by themselves.

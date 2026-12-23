@@ -121,7 +121,7 @@ snapshot:
 [SPOILER='Requirements']
 [LIST]
 [*]Paper, Purpur or Folia
-[*]Minecraft 1.21.1 to 26.4. One jar for every version
+[*]Minecraft 1.21.1 to 26.4.1. One jar for every version
 [*]Java 21 or newer (26.x servers run on Java 25)
 [*]Nothing else. Works on its own
 [/LIST]

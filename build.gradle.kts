@@ -39,7 +39,7 @@ version = "2.3.0"
 val paper121 = "1.21.1-R0.1-SNAPSHOT"
 val paper1217 = "1.21.7-R0.1-SNAPSHOT"
 val paper263 = "26.3.build.249-stable"
-val paper264 = (findProperty("paper264Api") as String?) ?: "26.4.build.64-alpha"
+val paper264 = (findProperty("paper264Api") as String?) ?: "26.4.1.build.84-alpha"
 // ./gradlew build -PcheckApi=<paper api> compiles common against another API, to see what breaks there.
 val commonApi = (findProperty("checkApi") as String?) ?: paper121
 
@@ -107,7 +107,7 @@ project(":common") {
         }
 
         // PluginPulse: update checks and checksum-verified downloads.
-        "implementation"("com.github.ESMP-FUN.PluginPulse:pluginpulse-core:v0.9.0")
+        "implementation"("com.github.ESMP-FUN.PluginPulse:pluginpulse-core:v0.13.0")
 
         // Anonymous usage statistics, relocated below so other plugins' copies cannot clash.
         "implementation"("dev.faststats.metrics:bukkit:0.33.0")
