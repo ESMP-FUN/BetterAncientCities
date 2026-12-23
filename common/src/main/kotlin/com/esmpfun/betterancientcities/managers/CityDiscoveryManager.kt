@@ -53,11 +53,16 @@ class CityDiscoveryManager(private val plugin: BetterAncientCities) {
         val approved = !plugin.config.getBoolean("discovery.require-approval", true)
 
         plugin.launchAsync {
-            if (plugin.cityManager.existsAt(world.name, origin)) return@launchAsync
-            val city = plugin.cityManager.registerCity(world.name, region, origin, pieces, approved)
+            val city = try {
+                if (plugin.cityManager.existsAt(world.name, origin)) return@launchAsync
+                plugin.cityManager.registerCity(world.name, region, origin, pieces, approved)
+            } catch (e: java.sql.SQLException) {
+                plugin.logger.warning("Could not look up the Ancient City found in ${world.name} at ${origin.first}, ${origin.second}, ${origin.third}: ${e.message}")
+                null
+            }
             if (city == null) {
                 // Let a later chunk load try again, in case the database was only briefly away.
-                if (!plugin.cityManager.existsAt(world.name, origin)) seen.remove(key)
+                seen.remove(key)
                 return@launchAsync
             }
             notifyDiscovery(city)

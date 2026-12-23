@@ -189,7 +189,7 @@ class CityManager(private val plugin: BetterAncientCities) {
 
     /** Records the snapshot file name on a city (DB + cache). */
     suspend fun setSnapshotFile(id: Int, fileName: String?) = withContext(Dispatchers.IO) {
-        val city = cache[id] ?: return@withContext
+        if (!cache.containsKey(id)) return@withContext
         try {
             plugin.databaseManager.connection.use { conn ->
                 conn.prepareStatement("UPDATE cities SET snapshot_file = ? WHERE id = ?").use { stmt ->
@@ -198,7 +198,7 @@ class CityManager(private val plugin: BetterAncientCities) {
                     stmt.executeUpdate()
                 }
             }
-            cache[id] = city.copy(snapshotFile = fileName)
+            cache.computeIfPresent(id) { _, c -> c.copy(snapshotFile = fileName) }
         } catch (e: Exception) {
             plugin.logger.warning("Could not record the snapshot of city #$id: ${e.message}")
         }
@@ -229,7 +229,7 @@ class CityManager(private val plugin: BetterAncientCities) {
 
     /** Turns on loot and protection for a pending city. False if unknown or not saved. */
     suspend fun approveCity(id: Int): Boolean = withContext(Dispatchers.IO) {
-        val city = cache[id] ?: return@withContext false
+        if (!cache.containsKey(id)) return@withContext false
         try {
             plugin.databaseManager.connection.use { conn ->
                 conn.prepareStatement("UPDATE cities SET approved = 1 WHERE id = ?").use { stmt ->
@@ -237,7 +237,7 @@ class CityManager(private val plugin: BetterAncientCities) {
                     stmt.executeUpdate()
                 }
             }
-            cache[id] = city.copy(approved = true)
+            cache.computeIfPresent(id) { _, c -> c.copy(approved = true) }
             true
         } catch (e: Exception) {
             plugin.logger.warning("Could not approve city #$id: ${e.message}")
