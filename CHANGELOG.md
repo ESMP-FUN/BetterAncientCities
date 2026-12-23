@@ -4,6 +4,10 @@ All notable changes to this project will be documented in this file.
 
 The format is based on Keep a Changelog, and this project adheres to Semantic Versioning.
 
+## [Unreleased]
+### Fixed
+**City chests can no longer give out the same loot twice.** Clicking a chest again while it was still loading could show it full a second time, and a chest left open while a city's loot came back could put the old loot over the new.
+
 ## [2.3.0] - 2026-12-13
 ### Added
 - **One download for every Minecraft version.** The same jar now runs on 1.21.1 and every newer version, so there is no `-mc26` or `-mc263` jar to pick any more. Servers on those old downloads update to it by themselves.

@@ -3,6 +3,7 @@ package com.esmpfun.betterancientcities.listeners
 import com.esmpfun.betterancientcities.BetterAncientCities
 import com.esmpfun.betterancientcities.managers.ContainerLootManager
 import com.esmpfun.betterancientcities.managers.ContainerLootManager.Load
+import com.esmpfun.betterancientcities.models.City
 import net.kyori.adventure.text.Component
 import net.kyori.adventure.text.format.NamedTextColor
 import org.bukkit.Bukkit
@@ -50,7 +51,11 @@ class ContainerLootListener(private val plugin: BetterAncientCities) : Listener 
 
     private val openDebounce = ConcurrentHashMap<UUID, Long>()
 
-    class CopyHolder(val cityId: Int, val pos: ContainerLootManager.ContainerPos) : InventoryHolder {
+    // Players whose chest is still being prepared. A second open meanwhile would show loot
+    // the first one already handed out.
+    private val opening = ConcurrentHashMap.newKeySet<UUID>()
+
+    class CopyHolder(val cityId: Int, val pos: ContainerLootManager.ContainerPos, val cycle: Long) : InventoryHolder {
         lateinit var backing: Inventory
         override fun getInventory(): Inventory = backing
     }
@@ -121,75 +126,91 @@ class ContainerLootListener(private val plugin: BetterAncientCities) : Listener 
         val pos = ContainerLootManager.ContainerPos(keyBlock.x, keyBlock.y, keyBlock.z)
         val keyLoc = keyBlock.location
         val keyMaterial = keyBlock.type
-        val loot = plugin.containerLootManager
 
+        if (!opening.add(player.uniqueId)) return
         plugin.launchAsync {
-            val template = when (val stored = loot.loadTemplate(city.id, pos)) {
-                is Load.Found -> stored.contents
-                Load.Missing, Load.Damaged -> {
-                    if (stored == Load.Damaged) {
-                        plugin.logger.warning("The saved loot for the chest at ${pos.x}, ${pos.y}, ${pos.z} could not be read, so it was rolled again.")
-                    }
-                    val rolled = materializeOnRegion(keyLoc, size)
-                    loot.insertTemplate(city.id, pos, rolled, keyMaterial, replace = stored == Load.Damaged)
-                }
-                Load.Failed -> null
+            try {
+                openCityContainer(player, city, pos, keyLoc, keyMaterial, size, isAdminEdit)
+            } finally {
+                opening.remove(player.uniqueId)
             }
-            if (template == null) {
-                player.sendMessage(Component.text("This chest could not be opened right now. Please try again in a moment.", NamedTextColor.RED))
-                return@launchAsync
-            }
-
-            if (isAdminEdit) {
-                openVirtual(player, TemplateHolder(city.id, pos), size, TEMPLATE_TITLE, template)
-                player.sendMessage(Component.text(
-                    "You are editing what every player finds in this chest. Changes apply to players who have not opened it yet.",
-                    NamedTextColor.GRAY
-                ))
-                return@launchAsync
-            }
-
-            // The first loot after the refresh window starts a new one and wipes everyone's copies.
-            if (plugin.cityManager.beginCycleIfDue(city.id, refreshMs())) {
-                loot.clearCity(city.id)
-                plugin.cityManager.persistCycleStart(city.id)
-                if (plugin.config.getBoolean("snapshot.auto-reset-on-refresh", false) &&
-                    plugin.snapshotManager.hasSnapshot(city.id)
-                ) {
-                    plugin.launchAsync { plugin.snapshotManager.restore(city) }
-                }
-            }
-
-            val contents = when (val copy = loot.loadCopy(city.id, pos, player.uniqueId)) {
-                is Load.Found -> copy.contents
-                Load.Missing -> {
-                    plugin.statsManager.incrementLooted(city.id, player.uniqueId)
-                    template
-                }
-                Load.Damaged -> {
-                    plugin.logger.warning(
-                        "${player.name}'s copy of the chest at ${pos.x}, ${pos.y}, ${pos.z} in city #${city.id} could not be read. " +
-                            "Run /ancient resetloot ${city.id} ${player.name} to give them a fresh one."
-                    )
-                    null
-                }
-                Load.Failed -> null
-            }
-            if (contents == null) {
-                player.sendMessage(Component.text("This chest could not be opened right now. Please try again in a moment.", NamedTextColor.RED))
-                return@launchAsync
-            }
-            openVirtual(player, CopyHolder(city.id, pos), size, COPY_TITLE, contents)
         }
+    }
+
+    private suspend fun openCityContainer(
+        player: Player,
+        city: City,
+        pos: ContainerLootManager.ContainerPos,
+        keyLoc: Location,
+        keyMaterial: Material,
+        size: Int,
+        isAdminEdit: Boolean,
+    ) {
+        val loot = plugin.containerLootManager
+        val template = when (val stored = loot.loadTemplate(city.id, pos)) {
+            is Load.Found -> stored.contents
+            Load.Missing, Load.Damaged -> {
+                if (stored == Load.Damaged) {
+                    plugin.logger.warning("The saved loot for the chest at ${pos.x}, ${pos.y}, ${pos.z} could not be read, so it was rolled again.")
+                }
+                val rolled = materializeOnRegion(keyLoc, size)
+                loot.insertTemplate(city.id, pos, rolled, keyMaterial, replace = stored == Load.Damaged)
+            }
+            Load.Failed -> null
+        }
+        if (template == null) {
+            player.sendMessage(Component.text("This chest could not be opened right now. Please try again in a moment.", NamedTextColor.RED))
+            return
+        }
+
+        if (isAdminEdit) {
+            openVirtual(player, TemplateHolder(city.id, pos), size, TEMPLATE_TITLE, template)
+            player.sendMessage(Component.text(
+                "You are editing what every player finds in this chest. Changes apply to players who have not opened it yet.",
+                NamedTextColor.GRAY
+            ))
+            return
+        }
+
+        // The first loot after the refresh window starts a new one and wipes everyone's copies.
+        if (plugin.cityManager.beginCycleIfDue(city.id, refreshMs())) {
+            loot.clearCity(city.id)
+            plugin.cityManager.persistCycleStart(city.id)
+            if (plugin.config.getBoolean("snapshot.auto-reset-on-refresh", false) &&
+                plugin.snapshotManager.hasSnapshot(city.id)
+            ) {
+                plugin.launchAsync { plugin.snapshotManager.restore(city) }
+            }
+        }
+
+        val cycle = plugin.cityManager.cycleStart(city.id)
+        val contents = when (val copy = loot.loadCopy(city.id, pos, player.uniqueId)) {
+            is Load.Found -> copy.contents
+            Load.Missing -> {
+                plugin.statsManager.incrementLooted(city.id, player.uniqueId)
+                template
+            }
+            Load.Damaged -> {
+                plugin.logger.warning(
+                    "${player.name}'s copy of the chest at ${pos.x}, ${pos.y}, ${pos.z} in city #${city.id} could not be read. " +
+                        "Run /ancient resetloot ${city.id} ${player.name} to give them a fresh one."
+                )
+                null
+            }
+            Load.Failed -> null
+        }
+        if (contents == null) {
+            player.sendMessage(Component.text("This chest could not be opened right now. Please try again in a moment.", NamedTextColor.RED))
+            return
+        }
+        openVirtual(player, CopyHolder(city.id, pos, cycle), size, COPY_TITLE, contents)
     }
 
     @EventHandler(priority = EventPriority.MONITOR)
     fun onContainerClose(event: InventoryCloseEvent) {
         val player = event.player as? Player ?: return
         when (val holder = event.inventory.holder) {
-            is CopyHolder -> plugin.containerLootManager.queueCopySave(
-                holder.cityId, holder.pos, player.uniqueId, snapshot(event.inventory)
-            )
+            is CopyHolder -> saveCopy(holder, player, event.inventory)
             is TemplateHolder -> plugin.containerLootManager.queueTemplateSave(
                 holder.cityId, holder.pos, snapshot(event.inventory)
             )
@@ -206,7 +227,7 @@ class ContainerLootListener(private val plugin: BetterAncientCities) : Listener 
             try {
                 val top = player.openInventory.topInventory
                 when (val holder = top.holder) {
-                    is CopyHolder -> plugin.containerLootManager.queueCopySave(holder.cityId, holder.pos, player.uniqueId, snapshot(top))
+                    is CopyHolder -> saveCopy(holder, player, top)
                     is TemplateHolder -> plugin.containerLootManager.queueTemplateSave(holder.cityId, holder.pos, snapshot(top))
                     else -> continue
                 }
@@ -217,13 +238,19 @@ class ContainerLootListener(private val plugin: BetterAncientCities) : Listener 
         }
     }
 
+    // Loot that came back while this copy was open is a new one; the old copy must not replace it.
+    private fun saveCopy(holder: CopyHolder, player: Player, inv: Inventory) {
+        if (holder.cycle != plugin.cityManager.cycleStart(holder.cityId)) return
+        plugin.containerLootManager.queueCopySave(holder.cityId, holder.pos, player.uniqueId, snapshot(inv))
+    }
+
     private fun snapshot(inv: Inventory): Array<ItemStack?> = inv.contents.map { it?.clone() }.toTypedArray()
 
-    /** Tag containers players place inside cities so they keep vanilla behaviour. */
+    /** Tag containers players place inside cities, approved or not yet, so they keep vanilla behaviour. */
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     fun onContainerPlace(event: BlockPlaceEvent) {
         if (event.block.type !in ELIGIBLE) return
-        if (plugin.cityManager.getCachedCityAt(event.block.location) == null) return
+        if (plugin.cityManager.getAnyCityAt(event.block.location) == null) return
         val state = event.block.state as? TileState ?: return
         state.persistentDataContainer.set(playerPlacedKey, PersistentDataType.BYTE, 1)
         state.update()

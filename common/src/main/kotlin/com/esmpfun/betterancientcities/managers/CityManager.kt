@@ -168,6 +168,9 @@ class CityManager(private val plugin: BetterAncientCities) {
         }
     }
 
+    /** Epoch ms, 0 when no cycle has started. */
+    fun cycleStart(cityId: Int): Long = cycleStarts[cityId]?.get() ?: 0L
+
     /** Persists the current in-memory cycle start for [cityId] to the DB. */
     suspend fun persistCycleStart(cityId: Int) = withContext(Dispatchers.IO) {
         val value = cycleStarts[cityId]?.get() ?: return@withContext
