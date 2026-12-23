@@ -6,13 +6,13 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
 
 ## [2.3.1] - 2026-12-23
 ### Fixed
-**City chests can no longer give out the same loot twice.** Clicking a chest again while it was still loading could show it full a second time, and a chest left open while a city's loot came back could put the old loot over the new.
-**A chest you place in a city that is still waiting for approval stays yours.** Before, it turned into a loot chest for everyone once the city was approved.
-**A city found while the database is briefly away is picked up later.** Before, it was skipped until the next restart.
-**Approving or deleting a city while its blocks are being saved now sticks.**
+- **City chests can no longer give out the same loot twice.** Clicking a chest again while it was still loading could show it full a second time, and a chest left open while a city's loot came back could put the old loot over the new.
+- **A chest you place in a city that is still waiting for approval stays yours.** Before, it turned into a loot chest for everyone once the city was approved.
+- **A city found while the database is briefly away is picked up later.** Before, it was skipped until the next restart.
+- **Approving or deleting a city while its blocks are being saved now sticks.**
 
 ### Changed
-**Supports Minecraft 26.4.1.**
+- **Supports Minecraft 26.4.1.**
 
 ## [2.3.0] - 2026-12-13
 ### Added
