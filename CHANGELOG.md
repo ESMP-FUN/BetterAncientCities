@@ -1,124 +1,122 @@
 # Changelog
 
-All notable changes to this project will be documented in this file.
+All notable changes to Better Ancient Cities are documented in this file.
+The format follows [Common Changelog](https://common-changelog.org/) (with an Unreleased section) and [Semantic Versioning](https://semver.org/).
 
-The format is based on Keep a Changelog, and this project adheres to Semantic Versioning.
+## [Unreleased]
 
 ## [2.3.1] - 2026-12-23
-### Fixed
-- **City chests can no longer give out the same loot twice.** Clicking a chest again while it was still loading could show it full a second time, and a chest left open while a city's loot came back could put the old loot over the new.
-- **A chest you place in a city that is still waiting for approval stays yours.** Before, it turned into a loot chest for everyone once the city was approved.
-- **A city found while the database is briefly away is picked up later.** Before, it was skipped until the next restart.
-- **Approving or deleting a city while its blocks are being saved now sticks.**
 
-### Changed
-- **Supports Minecraft 26.4.1.**
+### Added
+- Support Minecraft 26.4.1.
+
+### Fixed
+- Stop city chests from giving out the same loot twice while they load or while a city's loot comes back.
+- Keep a chest you place in a city that is still waiting for approval as your own.
+- Pick up a city found while the database is briefly away without waiting for a restart.
+- Remember approving or deleting a city while its blocks are being saved.
 
 ## [2.3.0] - 2026-12-13
-### Added
-- **One download for every Minecraft version.** The same jar now runs on 1.21.1 and every newer version, so there is no `-mc26` or `-mc263` jar to pick any more. Servers on those old downloads update to it by themselves.
-- **Supports Minecraft 26.4.** Brittle ice in a protected city no longer cracks or breaks, icicles hanging in it stay put, and menu text keeps its line breaks on the 26.4 game. Ancient City chests can now hold the new chiseled soulshale, as in vanilla.
-- **`/ancient setup`**, a short tour through the main settings. It opens as a menu on Minecraft 1.21.6 and newer, and runs in chat on older versions. Every answer counts straight away and is saved in `config.yml` with its comments. Staff with the new `bac.setup` permission get a reminder about it when they join, which `setup.reminder` in `config.yml` turns off.
 
 ### Changed
-- **Smaller download** (5.8 MB down to 2.3 MB): the plugin now uses the SQLite and MySQL database drivers your server already has.
-- **The connection to a MySQL database is now encrypted** whenever the MySQL server offers it, so the password and data no longer travel in plain text. A new `database.mysql.ssl` setting can require it (`always`) or switch it off (`off`, only for a MySQL server on the same machine). It is added to your `config.yml` by itself.
-- **The chat line for a newly found city and `/ancient list` now count "buildings"** instead of "pieces", the same word the menu and `/ancient info` use.
-- **Dispensers just outside a protected city can no longer place, pour or light anything inside it** (covered by `protection.block-place`). This gap existed on every version.
-- **Teleporting to a city no longer lands you on pointed dripstone, icicles or brittle ice.**
-- **The setup window is wider**, so each answer's explanation reads in two lines instead of four.
+- Cut the download from 5.8 MB to 2.3 MB by using the SQLite and MySQL database drivers your server already has.
+- Encrypt the MySQL connection whenever the MySQL server offers it, with a new `database.mysql.ssl` setting.
+- Count "buildings" instead of "pieces" in the chat line for a new city and in `/ancient list`.
+- Widen the setup window so each explanation reads in two lines.
+
+### Added
+- Ship one jar for Minecraft 1.21.1 and every newer version, which servers on the old `-mc26` and `-mc263` jars update to by themselves.
+- Support Minecraft 26.4, protecting brittle ice and icicles in cities and adding chiseled soulshale to city chests.
+- Add `/ancient setup`, a short tour of the main settings, with a join reminder for staff that `setup.reminder` turns off.
+
+### Fixed
+- Stop dispensers just outside a protected city from placing, pouring, or lighting anything inside it.
+- Avoid pointed dripstone, icicles, and brittle ice when teleporting to a city.
 
 ## [2.2.0] - 2026-09-24
-### Added
-- **A separate download for Minecraft 26.3.** Servers on 26.3 should use the jar ending in `-mc263`.
-- **Protection now also stops buckets, fire, pistons and mobs.** Before, only breaking, placing and explosions were stopped, so a city could still be flooded, burned, pulled apart with pistons or changed by mobs such as endermen.
-- **Update settings in `config.yml`.** A new `update` section sets how the update checker behaves, including `mode: off`.
-- **New settings are added to your `config.yml` by themselves** when you update. Your own settings are kept, and the old file is saved as `config.yml.bak`.
-- **Deleting a city now asks first.** `/ancient delete <number>` now tells you what will be lost and needs confirmation. In the menu, the delete button needs a shift-click.
 
-### Fixed
-- **City chests on the edge of a building now give every player their own loot.** Cities you already have are corrected by themselves at startup.
-- **Items can no longer be duplicated out of a city chest.** Three methods are closed. Whatever chest is still open is saved at shutdown.
-- **A database hiccup no longer replaces the loot staff set up for a chest.** It used to roll new loot over the edited loot.
-- **Two players opening a brand-new chest at the same moment now find the same loot.**
-- **MySQL works.** One table broke MySQL entirely.
-- **Big chest contents save on MySQL.** A chest full of shulker boxes could be too large to save, so the chest went back to how it was before.
-- **Snapshots saved before 2.0 restore again.** Snapshots from before the plugin-rename could not be read, so those cities could not be restored.
-- **Restoring a city no longer freezes the server.** It now works through the city a chunk at a time. Saving a snapshot also uses far less memory.
-- **Saving and restoring the same city at once is refused** with a message, instead of both running and mixing up the result.
-- **Opening the chest that starts a loot refresh no longer waits for the city to be restored** (with `snapshot.auto-reset-on-refresh` on). The restore now runs next to it.
-- **Teleporting to a city puts you inside it, on solid ground.** `/ancient tp` and the Teleport button dropped you above the city, inside solid deepslate. On Folia they did not work at all.
-- **Banning a player who is not online no longer freezes the server.** Names are now only looked up among players who have joined before.
-- **Time spent in a city is no longer lost on restart,** and teleporting in or out of a city now counts.
-- **The "Approving city" message above the hotbar always goes away,** even when approving fails.
-- **A city that could not be saved because the database was briefly away is found again** the next time a player goes near it, instead of after a restart.
-- **Deleting a city also deletes its snapshot,** and the city is found again when players go near it again, instead of only after a restart.
-- **Update downloads pick the right jar.** Every release carries all three downloads, and the update checker took whichever came first, which could be the one for a different Minecraft version.
-- **Stopping the server during an update check no longer prints errors.**
-- **Spectators opening a city chest no longer use up their loot** for when they play normally.
-- **`/ancient check` names the right permission** (`bac.bypass.protection`, not the old name).
-- **Hoppers next to city chests cost less.** Every hopper move on the server used to do a slow check first.
-- **Tab completion lists `open`** and only suggests what matches what you typed.
-- **When the database cannot be opened, `/ancient` says so,** instead of claiming the plugin is still starting.
-- **Long ban reasons save on MySQL.** Reasons over 255 characters are cut short instead of failing.
+*Snapshots saved by this version cannot be read by older versions, so save them again if you ever go back.*
 
 ### Changed
-- **Plainer wording** in chat, the menu, `config.yml` and the documentation.
-- **A smaller download,** about 1 MB less, thanks to some code cleanup.
-- **Up-to-date built-in libraries,** including the SQLite and MySQL database drivers.
+- Ask for confirmation before deleting a city, and need a shift-click on the delete button in the menu.
+- Add new settings to your `config.yml` by themselves when you update, and keep the old file as `config.yml.bak`.
+- Use plainer wording in chat, the menu, `config.yml`, and the documentation.
+- Cut the download by about 1 MB.
 
-### Note
-- **Snapshots saved by this version cannot be read by older versions.** If you ever go back to an older version, save your snapshots again after downgrading.
+### Added
+- Add a separate `-mc263` download for Minecraft 26.3.
+- Protect cities against buckets, fire, pistons, and mobs such as endermen.
+- Add an `update` section to `config.yml` that sets how the update checker behaves.
+
+### Fixed
+- Give every player their own loot from chests on the edge of a building, and correct existing cities at startup.
+- Close three ways to duplicate items out of a city chest.
+- Keep loot set up by staff through a database hiccup, and show two players opening a new chest the same loot.
+- Make MySQL storage work, including very full chests and long ban reasons.
+- Restore snapshots from before 2.0, and save and restore cities without freezing the server.
+- Teleport inside the city on solid ground, on Folia too.
+- Stop banning an offline player from freezing the server, and keep time spent in a city through restarts.
+- Find a city again after it was deleted or could not be saved, without a restart.
+- Download the jar made for your Minecraft version when updating.
+- Stop spectators from using up their loot, and make hoppers beside city chests cost less.
+- Correct the permission in `/ancient check`, tab completion, and the message shown when the database cannot be opened.
 
 ## [2.1.0] - 2026-07-20
+
 ### Changed
-- **Usage metrics moved from bStats to FastStats.** The same settings and feature counts, still no player data. The server-wide opt-out is now `plugins/faststats/config.properties`; `metrics.enabled: false` in config.yml is unchanged. City count is now reported as a plain number rather than a pre-bucketed range.
+- Move usage metrics from bStats to FastStats, still without player data, with the server-wide opt-out in `plugins/faststats/config.properties`.
 
 ### Added
-- **Opt-in error reporting.** New `metrics.error-reporting` in config.yml, **off by default**, sends error reports from Better Ancient Cities so bugs get fixed without anyone reporting them. It is separate from `metrics.enabled` because an error report can include folder names.
+- Add optional error reports (`metrics.error-reporting`), off by default.
 
 ## [2.0.0] - 2026-07-11
+
+*The plugin is now called Better Ancient Cities.*
+
 ### Changed
-- **The plugin is now Better Ancient Cities.** Same free plugin, new name, part of the ESMP rebrand. The project now lives at https://github.com/ESMP-FUN/BetterAncientCities.
-- Main command is `/ancient` (aliases `/bac`, legacy `/acp`, `/ancientcity`). Permissions moved from `acp.*` to `bac.*`; old grants keep working as legacy aliases.
-- Internal packages moved to `com.esmpfun.betterancientcities`.
+- **Breaking:** Rename the plugin, its main command to `/ancient`, and its permissions to `bac.*`, while old commands and permission grants keep working.
 
 ### Added
-- Your `plugins/AncientCityPro/` folder is copied across on first start, and the old folder is kept as a backup.
+- Copy your `plugins/AncientCityPro/` folder across on first start and keep the old folder as a backup.
 
 ## [1.1.1] - 2026-07-10
-### Added
-- **Anonymous usage metrics (bStats).** Settings and feature counts only, no player data. Opt out via `metrics.enabled: false` in config.yml or globally in `plugins/bStats/config.yml`.
-- **World exclusion.** New `discovery.excluded-worlds` list in config.yml keeps ACP from registering Ancient Cities in named worlds, handy when a second overworld has cities you want to leave vanilla. Cities registered before a world was excluded keep working; remove them with `/ancient delete <id>`.
 
 ### Changed
-- Updated the bundled PluginPulse updater to v0.8.0 (configurable source order, authenticated private-repo updates, Jenkins update source).
+- Let the updater use a source order you choose, private repositories, and Jenkins.
+
+### Added
+- Collect anonymous usage metrics without player data, which `metrics.enabled: false` turns off.
+- Add `discovery.excluded-worlds` to leave Ancient Cities in chosen worlds alone.
 
 ## [1.1.0] - 2026-07-05
+
 ### Added
-- **Built-in update checking.** BetterAncientCities now checks GitHub Releases for new versions and notifies admins. The new `/ancient update` command adds `check`, `download` (fetch a new build, verify its checksum, back up the current jar, and stage it in the server's update folder to install on the next restart), `restore` (roll back), and `status`. Default `notify` (announce only), set `update.mode` to `download` or `auto-stage` in config.yml to enable installs. Powered by [PluginPulse](https://github.com/darkstarworks/PluginPulse).
+- Check for new versions and tell admins, with `/ancient update` to check, download, restore, and see the status.
+- Install updates on the next restart when `update.mode` is set to `download` or `auto-stage`.
 
 ## [1.0.2] - 2026-06-30
+
 ### Fixed
-- **Approving a city gave no feedback until its snapshot finished, so the `[approve]` link could be clicked several times, each starting another approval.** Approving now responds instantly (chat link, `/ancient approve`, or the GUI button): a confirmation line, an animated busy indicator on the action bar while the snapshot is captured, then a result line. Repeat clicks while an approval is already running are ignored ("already approving #N..."), so a slow capture can no longer pile up duplicate approvals.
+- Answer at once when a city is approved, show progress above the hotbar, and ignore repeated clicks while it runs.
 
 ## [1.0.1] - 2026-06-30
+
 ### Changed
-- **The discovery message now matches `/ancient list` and works straight from chat.** A newly-discovered city is announced as a `/ancient list`-style line: clickable green coordinates teleport you to the city, and a yellow **[approve]** (or **[menu]** once active) lets you approve/open it without typing, click the coords, look it over, click approve. Bold text was removed from both the alert and `/ancient list`; the colours stay, at normal weight.
+- Announce new cities in the style of `/ancient list`, with coordinates to teleport and a button to approve or open the menu.
 
 ## [1.0.0] - 2026-06-30
+
+*First release.*
+
 ### Added
-- **Initial release.** Turns naturally-generated Ancient Cities into renewable, multiplayer-ready content. Standalone, no dependency on TrialChamberPro or any other plugin.
-- **Auto-discovery**, cities register themselves as their chunks load (plus a startup sweep over already-loaded chunks), using the server's own generated-structure data for exact bounds and precise chest provenance. Discovered cities are **pending** until an operator approves them (`discovery.require-approval`, default on); flip it off to make them active on contact.
-- **Per-player chest loot**, every player who opens a city container gets their own private copy (Lootr-style), so the second player in never finds gutted chests. Containers are never modified; a shared template is rolled once and operators can sneak-open a container to edit it.
-- **Per-city refresh cycle**, the first player to loot a city starts its refresh window (`loot.refresh-hours`, default 12); when it elapses, that city's loot is fresh again. Each city runs its own timer, so cities refresh staggered rather than all at once.
-- **Griefing protection**, bounds-based, per structure piece (expanded by `protection.piece-padding`): the structure is protected from breaking, placing, and explosions regardless of block type, while the natural Deep-Dark terrain between the ruins stays mineable.
-- **Snapshots**, capture a city's structure and restore it on demand, reverting griefing and sculk spread to a pristine state. A baseline is captured automatically on approval; an optional `snapshot.auto-reset-on-refresh` ties a restore to the loot cycle.
-- **Admin GUI** (`/ancient menu`), browse cities, teleport, approve, capture/reset snapshots, see live occupancy, view per-player stats, inspect exactly what each player looted (with a visual diff against the original), and ban/unban, no YAML editing required.
-- **Per-player stats & loot bans**, containers looted, time in city, deaths, and denied griefing attempts, tracked per player per city; bar a player from looting a specific city.
-- **`/acp` command suite**, `menu`, `list`, `info`, `approve`, `delete`, `tp`, `open`, `check`, `snapshot`, `reset`, `ban`/`unban`/`bans`, `resetloot`, `reload`. `/ancient check` reports whether a block is protected independently of your operator bypass.
-- **SQLite (default) or MySQL** storage with connection pooling; the MySQL driver is bundled.
-- **Paper / Folia / Purpur**, Java 21+. A separate `-mc26` jar targets Minecraft 26.x.
+- Find naturally generated Ancient Cities by themselves as players explore, and wait for an operator to approve them.
+- Give every player their own copy of each chest's loot, and let operators edit it.
+- Bring a city's loot back after a set time, 12 hours by default, on its own timer for each city.
+- Protect city buildings from breaking, placing, and explosions while the terrain between them stays mineable.
+- Save a copy of each city and restore it on demand or with each loot refresh.
+- Manage cities, snapshots, looted items, and player bans in `/ancient menu`.
+- Track containers looted, time spent, deaths, and stopped griefing per player and city.
+- Store data in SQLite or MySQL, and run on Paper, Folia, and Purpur.
 
 [2.2.0]: https://github.com/ESMP-FUN/BetterAncientCities/compare/v2.1.0...v2.2.0
 [1.0.2]: https://github.com/ESMP-FUN/BetterAncientCities/compare/v1.0.1...v1.0.2
